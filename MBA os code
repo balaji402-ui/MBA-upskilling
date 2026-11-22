@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBA OS — Learn. Research. Build. Grow.</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#050814',
+              900: '#070B19',
+              850: '#0B1120',
+              800: '#111827',
+              750: '#161F33',
+              700: '#1E293B',
+            },
+            accent: {
+              purple: '#8B5CF6',
+              violet: '#7C3AED',
+              blue: '#3B82F6',
+              electric: '#0EA5E9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(139, 92, 246, 0.16);
+    }
+    html:not(.dark) .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .nav-active {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.12));
+      border-left: 3px solid #8B5CF6;
+      color: #F8FAFC;
+    }
+    html:not(.dark) .nav-active {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.14), rgba(59, 130, 246, 0.08));
+      color: #1E1B4B;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 9999px; }
+    .editor-area:focus { outline: none; }
+    .editor-area table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+    .editor-area th, .editor-area td { border: 1px solid rgba(148, 163, 184, 0.35); padding: 6px 10px; font-size: 0.875rem; }
+    .editor-area pre { background: #0B1120; color: #E2E8F0; padding: 10px 12px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; overflow-x: auto; margin: 0.5rem 0; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-900 dark:text-slate-100 min-h-screen antialiased selection:bg-accent-purple/30">
+
+  <!-- AUTHENTICATION GATE -->
+  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-navy-950 via-navy-900 to-slate-900">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-accent-purple/20 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-accent-blue/20 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative w-full max-w-md glass-panel rounded-2xl p-8 shadow-2xl border border-purple-500/25 bg-navy-800/85 text-slate-100">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-accent-purple to-accent-blue flex items-center justify-center shadow-lg shadow-purple-500/25">
+          <i data-lucide="layers" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-white">MBA OS</h1>
+          <p class="text-xs text-purple-300 font-medium tracking-wide">Learn. Research. Build. Grow.</p>
+        </div>
+      </div>
+
+      <div class="mb-5 px-3 py-2 rounded-lg bg-slate-900/80 border border-slate-700/70 flex items-center justify-between text-xs text-slate-300">
+        <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Private Single-User Access</span>
+        <span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 font-medium">100% AI-Free</span>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-email" class="block text-xs font-medium text-slate-300 mb-1.5">Authorized Email</label>
+          <input id="login-email" type="email" required value="admin@mbaos.local"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900/90 border border-slate-700 text-slate-100 text-sm focus:border-accent-purple focus:outline-none" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+          <input id="login-password" type="password" required value="MBAOS#2026"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900/90 border border-slate-700 text-slate-100 text-sm focus:border-accent-purple focus:outline-none" />
+        </div>
+        <div id="login-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2"></div>
+        <button type="submit"
+          class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-accent-violet to-accent-blue hover:opacity-95 text-white font-semibold text-sm shadow-lg shadow-purple-500/25 transition flex items-center justify-center gap-2">
+          <i data-lucide="lock-open" class="w-4 h-4"></i> Unlock Private Workspace
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+        <span>No public registration</span>
+        <button id="fill-demo-btn" type="button" class="text-purple-400 hover:text-purple-300 underline">Reset Default Credentials</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="no-print fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 bg-white dark:bg-navy-850 border-r border-slate-200 dark:border-slate-800/80 flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-purple to-accent-blue flex items-center justify-center shrink-0 shadow-md shadow-purple-500/20">
+            <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="sidebar-label truncate">
+            <div class="font-bold text-base leading-tight">MBA OS</div>
+            <div class="text-[11px] text-slate-500 dark:text-purple-300/80 truncate">Learn. Research. Build. Grow.</div>
+          </div>
+        </div>
+        <button id="collapse-sidebar-btn" type="button" title="Collapse sidebar" class="hidden lg:flex p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
+          <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto py-3 px-2 space-y-0.5 text-sm"></nav>
+
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
+        <div class="sidebar-label flex items-center justify-between">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Private Session</span>
+          <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-medium">AI-Free</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="no-print sticky top-0 z-20 h-16 px-4 lg:px-6 bg-white/80 dark:bg-navy-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="page-title" class="text-base sm:text-lg font-bold truncate">Dashboard</h2>
+            <p id="page-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">Academic overview &amp; real-time workspace metrics</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <span id="header-semester-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/25"></span>
+          <button id="theme-toggle-btn" type="button" title="Toggle Dark/Light Theme" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-300"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+          </button>
+          <button id="lock-session-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500/15 hover:text-rose-400 text-xs font-medium border border-slate-200 dark:border-slate-700 transition">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Lock</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Module Viewport -->
+      <main id="main-content" class="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- REUSABLE MODAL -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] flex flex-col bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+        <h3 id="modal-title" class="font-bold text-base">Modal</h3>
+        <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto flex-1 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // =========================================================================
+    // 1. CONSTANTS & DETERMINISTIC HELPERS (ZERO AI)
+    // =========================================================================
+    const STORAGE_KEY = 'mba_os_state_v1';
+    const AUTH_KEY = 'mba_os_auth_v1';
+    const ALLOWED_EXTENSIONS = ['pdf','docx','doc','pptx','ppt','xlsx','xls','csv','txt','jpg','jpeg','png','zip'];
+    const ASSIGNMENT_STATUSES = [
+      'Not Started', 'Researching', 'Drafting', 'In Progress', 'Ready for Review', 'Submitted', 'Completed'
+    ];
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', sub: 'Academic overview & real-time workspace metrics' },
+      { id: 'knowledge', label: 'Knowledge Hub', icon: 'book-open', sub: 'Notebooks, nested folders, rich-text notes & version history' },
+      { id: 'research', label: 'Research Hub', icon: 'microscope', sub: 'Research projects, literature reviews & APA/Harvard bibliography' },
+      { id: 'assignments', label: 'Assignment Manager', icon: 'clipboard-check', sub: 'Assignment tracker, document versioning & submission status' },
+      { id: 'documents', label: 'Document Manager', icon: 'folder-open', sub: 'Centralized private file repository & cross-record linking' },
+      { id: 'projects', label: 'Project Studio', icon: 'kanban', sub: 'Academic, startup & business projects with Kanban boards' },
+      { id: 'python', label: 'Python Lab', icon: 'terminal', sub: 'Python workspace & code editor (no unconfigured server execution)' },
+      { id: 'sql', label: 'SQL Lab', icon: 'database', sub: 'PostgreSQL-compatible query runner across all 26 MBA OS tables' },
+      { id: 'analytics', label: 'Analytics Studio', icon: 'bar-chart-3', sub: 'CSV datasets, descriptive statistics, missing values & charts' },
+      { id: 'career', label: 'Career & Growth', icon: 'briefcase', sub: 'Resumes, skills, certificates, internships & job pipeline' },
+      { id: 'business', label: 'Business & Finance', icon: 'trending-up', sub: 'Startup ideas, market research, projections & ledger' },
+      { id: 'calendar', label: 'Calendar & Productivity', icon: 'calendar-days', sub: 'Schedule, deadlines, tasks & Pomodoro focus timer' },
+      { id: 'backup', label: 'Backup & Restore', icon: 'hard-drive-download', sub: 'Export JSON, CSV, Markdown or ZIP & restore with duplicate checks' },
+      { id: 'settings', label: 'Settings', icon: 'settings', sub: 'Single-user security, semesters, subjects & theme' }
+    ];
+
+    // Live runtime binary store (survives within session; metadata saved in STATE)
+    const FILE_BLOBS = {};
+    let activeCharts = [];
+    let currentRoute = 'dashboard';
+    let sidebarCollapsed = false;
+    let pomodoroInterval = null;
+    let pomodoroSeconds = 25 * 60;
+    let pomodoroMode = 'Focus';
+    let pomodoroRunning = false;
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatBytes(bytes) {
+      const b = Number(bytes || 0);
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
+      return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getExt(filename) {
+      const parts = String(filename || '').toLowerCase().split('.');
+      return parts.length > 1 ? parts.pop() : '';
+    }
+
+    function classifyFileByExtension(filename) {
+      const ext = getExt(filename);
+      if (ext === 'pdf') return 'PDF Documents';
+      if (ext === 'doc' || ext === 'docx') return 'Word Documents';
+      if (ext === 'ppt' || ext === 'pptx') return 'PowerPoint Presentations';
+      if (ext === 'xls' || ext === 'xlsx') return 'Excel Spreadsheets';
+      if (ext === 'csv') return 'CSV Data Files';
+      if (ext === 'jpg' || ext === 'jpeg' || ext === 'png') return 'Images';
+      return 'Other Documents';
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        warning: 'bg-amber-500 text-slate-950',
+        info: 'bg-navy-800 text-slate-100 border border-purple-500/40'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3400);
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      const m = document.getElementById('app-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const m = document.getElementById('app-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 2. DEFAULT 26-TABLE RELATIONAL STATE
+    // =========================================================================
+    function createDefaultState() {
+      const now = new Date().toISOString();
+      return {
+        user_settings: {
+          id: 'usr_1',
+          email: 'admin@mbaos.local',
+          password_hash: 'MBAOS#2026',
+          display_name: 'MBA Scholar',
+          institution: 'School of Management',
+          current_semester_id: 'sem_3',
+          theme: 'dark',
+          pomodoro_work_mins: 25,
+          pomodoro_break_mins: 5,
+          max_upload_size_mb: 50
+        },
+        semesters: [
+          { id: 'sem_1', name: 'Semester 1', academic_year: '2025-26', is_current: false },
+          { id: 'sem_2', name: 'Semester 2', academic_year: '2025-26', is_current: false },
+          { id: 'sem_3', name: 'Semester 3', academic_year: '2026-27', is_current: true },
+          { id: 'sem_4', name: 'Semester 4', academic_year: '2026-27', is_current: false }
+        ],
+        subjects: [
+          { id: 'sub_fin', semester_id: 'sem_3', code: 'MBA-301', name: 'Corporate Finance', faculty_name: 'Prof. R. Kulkarni', credits: 4, color: '#8B5CF6' },
+          { id: 'sub_str', semester_id: 'sem_3', code: 'MBA-302', name: 'Strategic Management', faculty_name: 'Dr. A. Menon', credits: 4, color: '#3B82F6' },
+          { id: 'sub_ana', semester_id: 'sem_3', code: 'MBA-303', name: 'Business Analytics', faculty_name: 'Prof. S. Nair', credits: 3, color: '#0EA5E9' },
+          { id: 'sub_mkt', semester_id: 'sem_3', code: 'MBA-304', name: 'B2B Marketing Strategy', faculty_name: 'Dr. V. Sharma', credits: 3, color: '#10B981' }
+        ],
+        folders: [
+          { id: 'fld_root_notes', parent_id: null, scope: 'notes', name: 'MBA Core Notes', subject_id: null },
+          { id: 'fld_fin_notes', parent_id: 'fld_root_notes', scope: 'notes', name: 'Valuation & WACC', subject_id: 'sub_fin' },
+          { id: 'fld_root_files', parent_id: null, scope: 'files', name: 'Semester 3 Documents', subject_id: null },
+          { id: 'fld_assign_files', parent_id: 'fld_root_files', scope: 'files', name: 'Assignment Submissions', subject_id: 'sub_fin' }
+        ],
+        notebooks: [
+          { id: 'nb_1', subject_id: 'sub_fin', folder_id: 'fld_fin_notes', title: 'Corporate Valuation Notebook', description: 'DCF, WACC, and capital structure notes' },
+          { id: 'nb_2', subject_id: 'sub_ana', folder_id: 'fld_root_notes', title: 'Quantitative Analytics & SQL', description: 'Regression, KPI modeling, and SQL patterns' }
+        ],
+        notes: [
+          {
+            id: 'note_1',
+            notebook_id: 'nb_1',
+            folder_id: 'fld_fin_notes',
+            subject_id: 'sub_fin',
+            title: 'WACC & Discounted Cash Flow (DCF) Framework',
+            content_html: '<h2>Cost of Capital Formula</h2><p>Weighted Average Cost of Capital combines equity and after-tax debt weights:</p><pre>WACC = (E/V) * Re + (D/V) * Rd * (1 - Tc)</pre><ul><li><strong>Re</strong>: Cost of Equity via CAPM (Rf + Beta * ERP)</li><li><strong>Rd</strong>: Pre-tax cost of debt</li><li><strong>Tc</strong>: Marginal corporate tax rate</li></ul>',
+            tags: ['finance', 'valuation', 'wacc'],
+            version_history: [{ saved_at: now, label: 'Initial Version', content_html: '<p>Initial WACC notes</p>' }],
+            updated_at: now
+          },
+          {
+            id: 'note_2',
+            notebook_id: 'nb_2',
+            folder_id: 'fld_root_notes',
+            subject_id: 'sub_ana',
+            title: 'Unit Economics & Cohort Retention Checklist',
+            content_html: '<p>Key metrics to verify before board review:</p><ul><li>[x] Calculate CAC Payback Period</li><li>[x] Verify LTV:CAC ratio &gt; 3.0x</li><li>[ ] Segment churn by acquisition channel</li></ul>',
+            tags: ['analytics', 'saas', 'kpi'],
+            version_history: [],
+            updated_at: now
+          }
+        ],
+        uploaded_files: [
+          {
+            id: 'file_1',
+            folder_id: 'fld_assign_files',
+            original_filename: 'Financial_Management_Assignment_v1.docx',
+            display_name: 'Financial_Management_Assignment_v1.docx',
+            file_extension: 'docx',
+            mime_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            category: 'Word Documents',
+            file_size_bytes: 248320,
+            tags: ['finance', 'draft'],
+            linked_records: ['asg_1'],
+            last_opened_at: now,
+            created_at: now
+          },
+          {
+            id: 'file_2',
+            folder_id: 'fld_assign_files',
+            original_filename: 'Financial_Management_Assignment_v2.docx',
+            display_name: 'Financial_Management_Assignment_v2.docx',
+            file_extension: 'docx',
+            mime_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            category: 'Word Documents',
+            file_size_bytes: 312400,
+            tags: ['finance', 'v2'],
+            linked_records: ['asg_1'],
+            last_opened_at: now,
+            created_at: now
+          },
+          {
+            id: 'file_3',
+            folder_id: 'fld_root_files',
+            original_filename: 'Q3_Retail_Sales_Sample.csv',
+            display_name: 'Q3_Retail_Sales_Sample.csv',
+            file_extension: 'csv',
+            mime_type: 'text/csv',
+            category: 'CSV Data Files',
+            file_size_bytes: 1420,
+            tags: ['analytics', 'dataset'],
+            linked_records: ['asg_2'],
+            last_opened_at: now,
+            created_at: now
+          },
+          {
+            id: 'file_4',
+            folder_id: 'fld_root_files',
+            original_filename: 'Competitive_Strategy_Deck.pptx',
+            display_name: 'Competitive_Strategy_Deck.pptx',
+            file_extension: 'pptx',
+            mime_type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            category: 'PowerPoint Presentations',
+            file_size_bytes: 1843200,
+            tags: ['strategy', 'deck'],
+            linked_records: ['proj_1'],
+            last_opened_at: now,
+            created_at: now
+          }
+        ],
+        assignments: [
+          {
+            id: 'asg_1',
+            title: 'Capital Structure & WACC Case Study',
+            subject_id: 'sub_fin',
+            semester_id: 'sem_3',
+            academic_year: '2026-27',
+            description: 'Evaluate optimal debt-to-equity ratio and compute 5-year DCF sensitivity.',
+            faculty_name: 'Prof. R. Kulkarni',
+            assigned_date: '2026-11-10',
+            submission_deadline: '2026-11-28',
+            priority: 'High',
+            status: 'In Progress',
+            notes: 'Verify beta un-levering step before final PDF export.',
+            submission_history: [
+              { date: '2026-11-15', action: 'Uploaded v1 draft (Financial_Management_Assignment_v1.docx)' },
+              { date: '2026-11-19', action: 'Uploaded v2 revision (Financial_Management_Assignment_v2.docx)' }
+            ],
+            created_at: now
+          },
+          {
+            id: 'asg_2',
+            title: 'Retail Demand Forecasting & KPI Report',
+            subject_id: 'sub_ana',
+            semester_id: 'sem_3',
+            academic_year: '2026-27',
+            description: 'Analyze regional CSV sales data, inspect missing values, and build KPI charts.',
+            faculty_name: 'Prof. S. Nair',
+            assigned_date: '2026-11-12',
+            submission_deadline: '2026-12-03',
+            priority: 'Medium',
+            status: 'Drafting',
+            notes: 'Use Analytics Studio to compute summary statistics.',
+            submission_history: [],
+            created_at: now
+          },
+          {
+            id: 'asg_3',
+            title: 'Porter Five Forces Industry Audit',
+            subject_id: 'sub_str',
+            semester_id: 'sem_3',
+            academic_year: '2026-27',
+            description: 'Compare competitive moats across two Indian SaaS leaders.',
+            faculty_name: 'Dr. A. Menon',
+            assigned_date: '2026-11-01',
+            submission_deadline: '2026-11-18',
+            priority: 'High',
+            status: 'Submitted',
+            notes: 'Submitted prior to deadline.',
+            submission_history: [{ date: '2026-11-17', action: 'Marked as Submitted' }],
+            created_at: now
+          }
+        ],
+        assignment_documents: [
+          { id: 'adoc_1', assignment_id: 'asg_1', uploaded_file_id: 'file_2', current_version: 2, created_at: now },
+          { id: 'adoc_2', assignment_id: 'asg_2', uploaded_file_id: 'file_3', current_version: 1, created_at: now }
+        ],
+        document_versions: [
+          { id: 'dver_1', assignment_document_id: 'adoc_1', uploaded_file_id: 'file_1', version_number: 1, version_notes: 'Initial DCF draft', created_at: '2026-11-15T10:00:00Z' },
+          { id: 'dver_2', assignment_document_id: 'adoc_1', uploaded_file_id: 'file_2', version_number: 2, version_notes: 'Added sensitivity table & peer comps', created_at: '2026-11-19T14:30:00Z' },
+          { id: 'dver_3', assignment_document_id: 'adoc_2', uploaded_file_id: 'file_3', version_number: 1, version_notes: 'Raw Q3 dataset', created_at: now }
+        ],
+        research_projects: [
+          {
+            id: 'res_1',
+            subject_id: 'sub_mkt',
+            title: 'B2B SaaS Pricing Elasticity in Emerging Markets',
+            research_question: 'How do usage-based vs. tiered-seat pricing models affect net dollar retention among mid-market firms?',
+            objectives: '1. Benchmark 15 SaaS pricing tiers.\n2. Quantify churn sensitivity across pricing transitions.',
+            literature_review: 'Prior pricing literature highlights value-metric alignment as a primary driver of expansion revenue.',
+            methodology: 'Mixed-methods secondary financial filing analysis paired with structured survey scoring.',
+            findings: 'Hybrid base-plus-usage models demonstrate lower contraction volatility in cyclical quarters.',
+            report_content: 'Executive working draft: Section 1 outlines the theoretical pricing framework.',
+            progress_pct: 62,
+            status: 'Active',
+            created_at: now
+          }
+        ],
+        research_sources: [
+          {
+            id: 'src_1',
+            research_project_id: 'res_1',
+            authors: 'Nagle, T. T., & Muller, G.',
+            publication_year: '2018',
+            title: 'The Strategy and Tactics of Pricing: A Guide to Growing More Profitably',
+            journal_or_publisher: 'Routledge',
+            volume_issue_pages: '6th ed.',
+            url_or_doi: 'https://doi.org/10.4324/9781315185309'
+          }
+        ],
+        projects: [
+          {
+            id: 'proj_1',
+            category: 'Startup',
+            title: 'FinLedger B2B Invoice Analytics',
+            description: 'Working capital and receivables intelligence prototype for SMEs.',
+            documentation: 'Architecture: PostgreSQL ledger + cohort DSO dashboard.',
+            deadline: '2026-12-20',
+            progress_pct: 55,
+            status: 'Active',
+            created_at: now
+          },
+          {
+            id: 'proj_2',
+            category: 'Academic',
+            title: 'Campus Consulting Capstone',
+            description: 'Supply chain turnaround roadmap for regional FMCG distributor.',
+            documentation: 'Focus on SKU rationalization and warehouse slotting.',
+            deadline: '2026-12-10',
+            progress_pct: 40,
+            status: 'Active',
+            created_at: now
+          }
+        ],
+        project_tasks: [
+          { id: 'pt_1', project_id: 'proj_1', title: 'Define DSO & aging bucket formulas', kanban_column: 'Done', priority: 'High', due_date: '2026-11-18' },
+          { id: 'pt_2', project_id: 'proj_1', title: 'Build financial projection model', kanban_column: 'In Progress', priority: 'High', due_date: '2026-11-26' },
+          { id: 'pt_3', project_id: 'proj_1', title: 'Draft customer discovery interview script', kanban_column: 'To Do', priority: 'Medium', due_date: '2026-11-30' },
+          { id: 'pt_4', project_id: 'proj_2', title: 'Audit top 50 SKUs by margin', kanban_column: 'Review', priority: 'High', due_date: '2026-11-25' }
+        ],
+        project_milestones: [
+          { id: 'pm_1', project_id: 'proj_1', title: 'MVP Financial Model Sign-off', target_date: '2026-12-01', is_completed: false },
+          { id: 'pm_2', project_id: 'proj_2', title: 'Baseline Inventory Diagnostic', target_date: '2026-11-24', is_completed: true }
+        ],
+        presentations: [],
+        coding_projects: [
+          { id: 'cp_1', name: 'Corporate Finance Models', language: 'python', description: 'WACC, NPV, and IRR scripts' }
+        ],
+        coding_files: [
+          {
+            id: 'cf_1',
+            coding_project_id: 'cp_1',
+            filename: 'dcf_valuation.py',
+            language: 'python',
+            content: 'def calculate_wacc(equity, debt, re, rd, tax_rate):\n    total = equity + debt\n    return (equity / total) * re + (debt / total) * rd * (1 - tax_rate)\n\nprint("WACC:", round(calculate_wacc(700, 300, 0.12, 0.07, 0.25) * 100, 2), "%")',
+            last_output: ''
+          }
+        ],
+        saved_sql_queries: [
+          {
+            id: 'sql_1',
+            title: 'Pending Assignments by Deadline',
+            query_sql: "SELECT title, priority, status, submission_deadline FROM assignments WHERE status != 'Completed' ORDER BY submission_deadline ASC;",
+            description: 'Lists all active assignments sorted by nearest deadline'
+          },
+          {
+            id: 'sql_2',
+            title: 'Uploaded Documents Summary',
+            query_sql: 'SELECT original_filename, category, file_size_bytes FROM uploaded_files ORDER BY file_size_bytes DESC;',
+            description: 'Inspect document inventory and sizes'
+          }
+        ],
+        datasets: [
+          {
+            id: 'ds_1',
+            name: 'Q3_Retail_Sales_Sample.csv',
+            csv_text: 'Region,Month,Revenue,Units_Sold,Marketing_Spend,Customer_Churn\nNorth,Jul,145000,1200,18000,2.4\nNorth,Aug,158000,1310,19500,2.1\nNorth,Sep,162000,1360,20000,1.9\nSouth,Jul,118000,980,14000,3.1\nSouth,Aug,125000,1040,15200,2.8\nSouth,Sep,134000,1115,16000,2.5\nWest,Jul,172000,1410,22000,1.8\nWest,Aug,181000,1490,23500,1.7\nWest,Sep,195000,1590,24000,1.5',
+            insights_notes: 'West region leads both revenue growth and lowest churn (1.5% in Sep).',
+            created_at: now
+          }
+        ],
+        calendar_events: [
+          { id: 'ev_1', title: 'WACC Case Study Deadline', event_type: 'Assignment Deadline', start_at: '2026-11-28', description: 'Submit final PDF', is_completed: false },
+          { id: 'ev_2', title: 'Corporate Finance Mid-Term Review', event_type: 'Study Session', start_at: '2026-11-22', description: 'Review DCF and capital structure', is_completed: false },
+          { id: 'ev_3', title: 'Business Analytics Exam', event_type: 'Exam', start_at: '2026-12-06', description: 'Bring financial calculator', is_completed: false }
+        ],
+        study_sessions: [
+          { id: 'ss_1', subject_id: 'sub_fin', duration_minutes: 50, session_type: 'Pomodoro', notes: 'DCF sensitivity modeling', completed_at: '2026-11-18T18:00:00Z' },
+          { id: 'ss_2', subject_id: 'sub_ana', duration_minutes: 45, session_type: 'Deep Work', notes: 'SQL cohort queries', completed_at: '2026-11-19T19:00:00Z' },
+          { id: 'ss_3', subject_id: 'sub_str', duration_minutes: 60, session_type: 'Review', notes: 'Porter Five Forces', completed_at: '2026-11-20T17:00:00Z' },
+          { id: 'ss_4', subject_id: 'sub_fin', duration_minutes: 25, session_type: 'Pomodoro', notes: 'WACC formula drill', completed_at: '2026-11-21T16:00:00Z' }
+        ],
+        career_records: [
+          { id: 'car_1', record_type: 'Resume', title: 'MBA Strategy & Product Resume v3', organization: 'Personal', status: 'Active', target_date: '2026-11-20', details: { notes: 'Tailored for Product Strategy & BizOps roles' } },
+          { id: 'car_2', record_type: 'Skill', title: 'Financial Modeling & DCF', organization: 'Finance', status: '85%', target_date: '2026-12-01', details: { level: 85 } },
+          { id: 'car_3', record_type: 'Skill', title: 'PostgreSQL & Data Analytics', organization: 'Analytics', status: '80%', target_date: '2026-12-01', details: { level: 80 } },
+          { id: 'car_4', record_type: 'Job Application', title: 'Product Strategy Intern', organization: 'Razorpay', status: 'Interviewing', target_date: '2026-12-05', details: { notes: 'Case round scheduled' } },
+          { id: 'car_5', record_type: 'Certificate', title: 'SQL for Business Intelligence', organization: 'Coursera', status: 'Completed', target_date: '2026-10-12', details: {} }
+        ],
+        business_records: [
+          { id: 'biz_1', record_type: 'Idea', title: 'FinLedger SME Receivables Copilot (Rule-Based)', summary: 'Automated invoice aging & cashflow alerts without AI.', content: 'Target market: Tier-2 manufacturing SMEs with 30-90 day credit cycles.' },
+          { id: 'biz_2', record_type: 'Feasibility', title: 'Unit Economics Feasibility Check', summary: 'Gross margin 74%, CAC payback 5.2 months at INR 4,500/mo ACV.', content: 'Break-even at 110 paying SME accounts.' }
+        ],
+        financial_records: [
+          { id: 'fin_1', entry_type: 'Projection', category: 'Q1 Forecast', title: 'Projected SaaS MRR', amount: 185000, currency: 'INR', entry_date: '2027-01-15', notes: '40 SMEs @ 4,625' },
+          { id: 'fin_2', entry_type: 'Expense', category: 'Infrastructure', title: 'Cloud & Domain Hosting', amount: 18000, currency: 'INR', entry_date: '2026-11-10', notes: 'Annualized estimate' },
+          { id: 'fin_3', entry_type: 'Budget', category: 'Research', title: 'Market Survey Incentives', amount: 25000, currency: 'INR', entry_date: '2026-11-25', notes: '50 respondents' },
+          { id: 'fin_4', entry_type: 'Revenue', category: 'Consulting', title: 'Pilot Analytics Audit Fee', amount: 75000, currency: 'INR', entry_date: '2026-11-18', notes: 'Paid milestone 1' }
+        ],
+        backup_records: [
+          { id: 'bk_1', backup_format: 'JSON', scope: 'Full Workspace', record_count: 34, file_size_bytes: 18420, created_at: '2026-11-20T09:00:00Z' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.user_settings && Array.isArray(parsed.assignments)) {
+            return parsed;
+          }
+        }
+      } catch (e) { /* fallback */ }
+      return createDefaultState();
+    }
+
+    let STATE = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      } catch (e) { /* ignore quota errors */ }
+    }
+
+    // =========================================================================
+    // 3. THEME & AUTHENTICATION
+    // =========================================================================
+    function applyTheme() {
+      const html = document.documentElement;
+      if (STATE.user_settings.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    function isAuthenticated() {
+      try {
+        return localStorage.getItem(AUTH_KEY) === 'unlocked';
+      } catch (e) {
+        return window.__mbaOsAuth === true;
+      }
+    }
+
+    function setAuthenticated(val) {
+      window.__mbaOsAuth = val;
+      try {
+        if (val) localStorage.setItem(AUTH_KEY, 'unlocked');
+        else localStorage.removeItem(AUTH_KEY);
+      } catch (e) { /* ignore */ }
+      document.getElementById('auth-screen').classList.toggle('hidden', val);
+      document.getElementById('app-shell').classList.toggle('hidden', !val);
+      if (val) {
+        renderSidebar();
+        navigate(currentRoute);
+      }
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & SHELL
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = NAV_ITEMS.map(item => {
+        const active = item.id === currentRoute;
+        return `
+          <button type="button" data-nav="${item.id}"
+            class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition ${active ? 'nav-active font-semibold' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
+            <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 ${active ? 'text-accent-purple' : ''}"></i>
+            <span class="sidebar-label truncate">${item.label}</span>
+          </button>
+        `;
+      }).join('');
+      const sem = STATE.semesters.find(s => s.id === STATE.user_settings.current_semester_id);
+      const badge = document.getElementById('header-semester-badge');
+      if (badge) badge.textContent = sem ? `${sem.name} · ${sem.academic_year}` : 'Semester Active';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function destroyCharts() {
+      activeCharts.forEach(c => { try { c.destroy(); } catch (e) {} });
+      activeCharts = [];
+    }
+
+    function navigate(routeId) {
+      currentRoute = routeId;
+      destroyCharts();
+      const item = NAV_ITEMS.find(n => n.id === routeId) || NAV_ITEMS[0];
+      document.getElementById('page-title').textContent = item.label;
+      document.getElementById('page-subtitle').textContent = item.sub;
+      renderSidebar();
+      // Close mobile drawer
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+
+      const main = document.getElementById('main-content');
+      const renderers = {
+        dashboard: renderDashboard,
+        knowledge: renderKnowledgeHub,
+        research: renderResearchHub,
+        assignments: renderAssignments,
+        documents: renderDocumentManager,
+        projects: renderProjectStudio,
+        python: renderPythonLab,
+        sql: renderSqlLab,
+        analytics: renderAnalyticsStudio,
+        career: renderCareerGrowth,
+        business: renderBusinessFinance,
+        calendar: renderCalendarProductivity,
+        backup: renderBackupRestore,
+        settings: renderSettings
+      };
+      (renderers[routeId] || renderDashboard)(main);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. MODULE 1: MAIN DASHBOARD
+    // =========================================================================
+    function renderDashboard(el) {
+      const sem = STATE.semesters.find(s => s.id === STATE.user_settings.current_semester_id);
+      const pendingAsg = STATE.assignments.filter(a => !['Submitted', 'Completed'].includes(a.status));
+      const upcomingAsg = [...pendingAsg].sort((a, b) => new Date(a.submission_deadline) - new Date(b.submission_deadline)).slice(0, 4);
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayTasks = STATE.calendar_events.filter(e => !e.is_completed).slice(0, 4);
+      const recentDocs = [...STATE.uploaded_files].slice(-4).reverse();
+      const recentNotes = [...STATE.notes].slice(-3).reverse();
+      const avgResearch = STATE.research_projects.length
+        ? Math.round(STATE.research_projects.reduce((s, r) => s + Number(r.progress_pct || 0), 0) / STATE.research_projects.length)
+        : 0;
+      const totalStudyMins = STATE.study_sessions.reduce((s, x) => s + Number(x.duration_minutes || 0), 0);
+
+      el.innerHTML = `
+        <div class="space-y-6">
+          <!-- Welcome & Quick Actions -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-purple-600/15 via-blue-600/10 to-transparent">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-purple mb-1">
+                  <span>${escapeHtml(sem ? `${sem.name} (${sem.academic_year})` : 'Active Term')}</span>
+                  <span>•</span>
+                  <span>100% AI-Free Private Workspace</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-bold">Welcome back, ${escapeHtml(STATE.user_settings.display_name)}</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">All metrics below are computed live from your saved database records.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-quick="upload-doc" class="px-3 py-2 rounded-xl bg-accent-violet hover:bg-purple-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload Document</button>
+                <button type="button" data-quick="new-asg" class="px-3 py-2 rounded-xl bg-accent-blue hover:bg-blue-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm"><i data-lucide="plus" class="w-3.5 h-3.5"></i> New Assignment</button>
+                <button type="button" data-quick="new-note" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> New Note</button>
+                <button type="button" data-quick="new-research" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="microscope" class="w-3.5 h-3.5"></i> New Research</button>
+                <button type="button" data-quick="new-project" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="folder-plus" class="w-3.5 h-3.5"></i> New Project</button>
+                <button type="button" data-quick="new-py" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="code-2" class="w-3.5 h-3.5"></i> New Python File</button>
+                <button type="button" data-quick="new-sql" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5"></i> New SQL Query</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Pending Submissions</span>
+                <i data-lucide="clipboard-list" class="w-4 h-4 text-amber-400"></i>
+              </div>
+              <div class="text-2xl font-bold mt-2">${pendingAsg.length}</div>
+              <div class="text-[11px] text-slate-500 mt-1">${STATE.assignments.length} total assignments</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Uploaded Documents</span>
+                <i data-lucide="files" class="w-4 h-4 text-accent-blue"></i>
+              </div>
+              <div class="text-2xl font-bold mt-2">${STATE.uploaded_files.length}</div>
+              <div class="text-[11px] text-slate-500 mt-1">${formatBytes(STATE.uploaded_files.reduce((s, f) => s + (f.file_size_bytes || 0), 0))} stored</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Research Progress</span>
+                <i data-lucide="microscope" class="w-4 h-4 text-accent-purple"></i>
+              </div>
+              <div class="text-2xl font-bold mt-2">${avgResearch}%</div>
+              <div class="text-[11px] text-slate-500 mt-1">${STATE.research_projects.length} active studies</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span>Study &amp; Coding</span>
+                <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <div class="text-2xl font-bold mt-2">${(totalStudyMins / 60).toFixed(1)}h</div>
+              <div class="text-[11px] text-slate-500 mt-1">${STATE.coding_files.length} Python · ${STATE.saved_sql_queries.length} SQL</div>
+            </div>
+          </div>
+
+          <!-- Chart + Deadlines -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 glass-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-sm">Weekly Study &amp; Productivity (Minutes Logged)</h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400">${STATE.study_sessions.length} sessions</span>
+              </div>
+              <div class="relative h-64"><canvas id="dash-productivity-chart"></canvas></div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5 flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-sm">Upcoming Deadlines</h3>
+                <button type="button" data-nav="assignments" class="text-xs text-accent-purple hover:underline">View all</button>
+              </div>
+              <div class="space-y-2.5 flex-1">
+                ${upcomingAsg.length ? upcomingAsg.map(a => {
+                  const sub = STATE.subjects.find(s => s.id === a.subject_id);
+                  return `
+                    <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-800">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-medium text-xs truncate">${escapeHtml(a.title)}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-500 shrink-0">${formatDate(a.submission_deadline)}</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 mt-1">${sub ? escapeHtml(sub.name) : 'General'} · ${escapeHtml(a.status)}</div>
+                    </div>
+                  `;
+                }).join('') : '<p class="text-xs text-slate-500">No pending deadlines.</p>'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom 3-Column Overview -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-sm">Today's Tasks &amp; Events</h3>
+                <button type="button" data-nav="calendar" class="text-xs text-accent-blue hover:underline">Calendar</button>
+              </div>
+              <div class="space-y-2">
+                ${todayTasks.map(ev => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100/70 dark:bg-navy-900/60 text-xs">
+                    <span class="truncate">${escapeHtml(ev.title)}</span>
+                    <span class="text-[10px] text-slate-500 shrink-0">${formatDate(ev.start_at)}</span>
+                  </div>
+                `).join('') || '<p class="text-xs text-slate-500">No upcoming tasks.</p>'}
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-sm">Recent Uploaded Documents</h3>
+                <button type="button" data-nav="documents" class="text-xs text-accent-blue hover:underline">Manage</button>
+              </div>
+              <div class="space-y-2">
+                ${recentDocs.map(f => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100/70 dark:bg-navy-900/60 text-xs">
+                    <span class="truncate font-medium">${escapeHtml(f.display_name)}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-400 shrink-0 uppercase">${escapeHtml(f.file_extension)}</span>
+                  </div>
+                `).join('') || '<p class="text-xs text-slate-500">No documents yet.</p>'}
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-sm">Active Projects &amp; Notes</h3>
+                <button type="button" data-nav="projects" class="text-xs text-accent-blue hover:underline">Projects</button>
+              </div>
+              <div class="space-y-2">
+                ${STATE.projects.slice(0, 2).map(p => `
+                  <div class="p-2.5 rounded-xl bg-slate-100/70 dark:bg-navy-900/60 text-xs">
+                    <div class="flex justify-between font-medium"><span class="truncate">${escapeHtml(p.title)}</span><span>${p.progress_pct}%</span></div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 mt-1.5 overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-accent-purple to-accent-blue" style="width:${p.progress_pct}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
+                ${recentNotes.slice(0, 1).map(n => `
+                  <div class="p-2.5 rounded-xl bg-slate-100/70 dark:bg-navy-900/60 text-xs flex justify-between">
+                    <span class="truncate">Note: ${escapeHtml(n.title)}</span>
+                    <button type="button" data-nav="knowledge" class="text-accent-purple">Open</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Chart
+      const ctx = document.getElementById('dash-productivity-chart');
+      if (ctx && window.Chart) {
+        const labels = STATE.study_sessions.map(s => formatDate(s.completed_at));
+        const values = STATE.study_sessions.map(s => s.duration_minutes);
+        activeCharts.push(new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels.length ? labels : ['No sessions'],
+            datasets: [{
+              label: 'Minutes Studied',
+              data: values.length ? values : [0],
+              backgroundColor: 'rgba(139, 92, 246, 0.7)',
+              borderColor: '#3B82F6',
+              borderWidth: 1,
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: 'rgba(148,163,184,0.12)' } },
+              x: { grid: { display: false } }
+            }
+          }
+        }));
+      }
+
+      // Quick actions
+      el.querySelectorAll('[data-quick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.getAttribute('data-quick');
+          if (act === 'upload-doc') navigate('documents');
+          else if (act === 'new-asg') { navigate('assignments'); setTimeout(() => document.getElementById('btn-new-asg')?.click(), 50); }
+          else if (act === 'new-note') { navigate('knowledge'); setTimeout(() => document.getElementById('btn-new-note')?.click(), 50); }
+          else if (act === 'new-research') navigate('research');
+          else if (act === 'new-project') navigate('projects');
+          else if (act === 'new-py') navigate('python');
+          else if (act === 'new-sql') navigate('sql');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. MODULE 2: KNOWLEDGE HUB
+    // =========================================================================
+    let activeNoteId = STATE.notes[0]?.id || null;
+    let noteSearchQuery = '';
+    let noteFolderFilter = 'all';
+
+    function renderKnowledgeHub(el) {
+      if (!activeNoteId && STATE.notes.length) activeNoteId = STATE.notes[0].id;
+      const note = STATE.notes.find(n => n.id === activeNoteId);
+      const noteFolders = STATE.folders.filter(f => f.scope === 'notes');
+      const filteredNotes = STATE.notes.filter(n => {
+        const matchFolder = noteFolderFilter === 'all' || n.folder_id === noteFolderFilter;
+        const q = noteSearchQuery.toLowerCase();
+        const matchSearch = !q || n.title.toLowerCase().includes(q) || n.tags.join(',').toLowerCase().includes(q) || n.content_html.toLowerCase().includes(q);
+        return matchFolder && matchSearch;
+      });
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left Sidebar: Folders, Notebooks & Notes -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="glass-panel rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-sm">Notebooks &amp; Folders</h3>
+                <div class="flex gap-1.5">
+                  <button id="btn-new-note-folder" type="button" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-medium hover:bg-slate-300 dark:hover:bg-slate-700">+ Folder</button>
+                  <button id="btn-new-note" type="button" class="px-2.5 py-1 rounded-lg bg-accent-violet text-white text-xs font-semibold hover:bg-purple-600">+ Note</button>
+                </div>
+              </div>
+              <input id="note-search-input" type="search" value="${escapeHtml(noteSearchQuery)}" placeholder="Search notes or tags..."
+                class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:border-accent-purple" />
+
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" data-nfolder="all" class="px-2.5 py-1 rounded-lg ${noteFolderFilter === 'all' ? 'bg-accent-purple text-white' : 'bg-slate-100 dark:bg-slate-800'}">All (${STATE.notes.length})</button>
+                ${noteFolders.map(f => `
+                  <button type="button" data-nfolder="${f.id}" class="px-2.5 py-1 rounded-lg ${noteFolderFilter === f.id ? 'bg-accent-purple text-white' : 'bg-slate-100 dark:bg-slate-800'}">
+                    ${f.parent_id ? '↳ ' : ''}${escapeHtml(f.name)}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="space-y-1.5 max-h-96 overflow-y-auto pt-1">
+                ${filteredNotes.map(n => `
+                  <button type="button" data-select-note="${n.id}" class="w-full text-left p-3 rounded-xl border transition ${n.id === activeNoteId ? 'bg-purple-500/15 border-purple-500/40' : 'bg-slate-50 dark:bg-navy-900/60 border-slate-200 dark:border-slate-800 hover:border-purple-500/30'}">
+                    <div class="font-semibold text-xs truncate">${escapeHtml(n.title)}</div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+                      <span class="truncate">${n.tags.map(t => '#' + escapeHtml(t)).join(' ')}</span>
+                      <span>${formatDate(n.updated_at)}</span>
+                    </div>
+                  </button>
+                `).join('') || '<p class="text-xs text-slate-500 py-4 text-center">No matching notes.</p>'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Rich-Text Note Editor -->
+          <div class="lg:col-span-8">
+            ${note ? `
+              <div class="glass-panel rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <input id="note-title-input" type="text" value="${escapeHtml(note.title)}"
+                    class="flex-1 text-lg font-bold bg-transparent border-b border-transparent focus:border-accent-purple focus:outline-none pb-1" />
+                  <div class="flex items-center gap-2 shrink-0 text-xs">
+                    <span id="note-autosave-status" class="text-emerald-400 font-medium">Saved</span>
+                    <button id="btn-save-note-version" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700">Save Version (${note.version_history.length})</button>
+                    <button id="btn-export-note-md" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700">.MD</button>
+                    <button id="btn-export-note-pdf" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700">Print/PDF</button>
+                    <button id="btn-delete-note" type="button" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+
+                <!-- Tags & Folder -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <select id="note-folder-select" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">
+                    <option value="">No Folder</option>
+                    ${noteFolders.map(f => `<option value="${f.id}" ${note.folder_id === f.id ? 'selected' : ''}>${escapeHtml(f.name)}</option>`).join('')}
+                  </select>
+                  <input id="note-tags-input" type="text" value="${escapeHtml(note.tags.join(', '))}" placeholder="Tags (comma separated)"
+                    class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700" />
+                </div>
+
+                <!-- Rich-Text Toolbar -->
+                <div class="flex flex-wrap gap-1 p-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-xs">
+                  <button type="button" data-cmd="bold" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 font-bold">B</button>
+                  <button type="button" data-cmd="italic" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 italic">I</button>
+                  <button type="button" data-cmd="underline" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 underline">U</button>
+                  <button type="button" data-cmd="formatBlock:H2" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 font-semibold">H2</button>
+                  <button type="button" data-cmd="insertUnorderedList" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800">• List</button>
+                  <button type="button" id="btn-insert-checklist" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800">☑ Checklist</button>
+                  <button type="button" id="btn-insert-table" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800">⊞ Table</button>
+                  <button type="button" id="btn-insert-code" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 font-mono">&lt;/&gt; Code</button>
+                  <button type="button" id="btn-insert-math" class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800">∑ Formula</button>
+                  <label class="px-2.5 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer">
+                    🖼 Image <input id="note-image-input" type="file" accept="image/png,image/jpeg" class="hidden" />
+                  </label>
+                </div>
+
+                <!-- Editable Canvas -->
+                <div id="note-editor" contenteditable="true"
+                  class="editor-area min-h-[320px] p-4 rounded-xl bg-white dark:bg-navy-900/80 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed overflow-y-auto">${note.content_html}</div>
+
+                ${note.version_history.length ? `
+                  <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <div class="text-xs font-semibold mb-2">Version History</div>
+                    <div class="flex flex-wrap gap-2">
+                      ${note.version_history.map((v, idx) => `
+                        <button type="button" data-restore-nver="${idx}" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-[11px] hover:border-accent-purple">
+                          Restore: ${escapeHtml(v.label)} (${formatDate(v.saved_at)})
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : '<div class="glass-panel rounded-2xl p-8 text-center text-sm text-slate-500">Create a note to start writing.</div>'}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('note-search-input')?.addEventListener('input', e => {
+        noteSearchQuery = e.target.value;
+        renderKnowledgeHub(el);
+      });
+      el.querySelectorAll('[data-nfolder]').forEach(b => b.addEventListener('click', () => {
+        noteFolderFilter = b.getAttribute('data-nfolder');
+        renderKnowledgeHub(el);
+      }));
+      el.querySelectorAll('[data-select-note]').forEach(b => b.addEventListener('click', () => {
+        activeNoteId = b.getAttribute('data-select-note');
+        renderKnowledgeHub(el);
+      }));
+      document.getElementById('btn-new-note-folder')?.addEventListener('click', () => {
+        const noteFoldersList = STATE.folders.filter(f => f.scope === 'notes');
+        openModal('New Note Folder', `
+          <form id="form-note-folder" class="space-y-3">
+            <div><label class="block text-xs font-medium mb-1">Folder Name</label><input name="name" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+            <div><label class="block text-xs font-medium mb-1">Parent Folder (Optional for Nested)</label>
+              <select name="parent_id" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700">
+                <option value="">Root Level</option>
+                ${noteFoldersList.map(f => `<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('')}
+              </select>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white text-xs font-semibold">Create Folder</button>
+          </form>
+        `);
+        document.getElementById('form-note-folder').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          STATE.folders.push({ id: uid('fld'), parent_id: fd.get('parent_id') || null, scope: 'notes', name: fd.get('name').trim(), subject_id: null });
+          saveState(); closeModal(); renderKnowledgeHub(el); showToast('Folder created', 'success');
+        });
+      });
+      document.getElementById('btn-new-note')?.addEventListener('click', () => {
+        const newNote = {
+          id: uid('note'),
+          notebook_id: STATE.notebooks[0]?.id || null,
+          folder_id: noteFolderFilter !== 'all' ? noteFolderFilter : null,
+          subject_id: STATE.subjects[0]?.id || null,
+          title: 'Untitled MBA Note',
+          content_html: '<p>Start writing structured notes...</p>',
+          tags: ['mba'],
+          version_history: [],
+          updated_at: new Date().toISOString()
+        };
+        STATE.notes.unshift(newNote);
+        activeNoteId = newNote.id;
+        saveState(); renderKnowledgeHub(el); showToast('New note created', 'success');
+      });
+
+      if (note) {
+        const editor = document.getElementById('note-editor');
+        const autosaveBadge = document.getElementById('note-autosave-status');
+        const persistNote = () => {
+          note.title = document.getElementById('note-title-input').value || 'Untitled';
+          note.content_html = editor.innerHTML;
+          note.folder_id = document.getElementById('note-folder-select').value || null;
+          note.tags = document.getElementById('note-tags-input').value.split(',').map(s => s.trim()).filter(Boolean);
+          note.updated_at = new Date().toISOString();
+          saveState();
+          autosaveBadge.textContent = 'Autosaved';
+        };
+        document.getElementById('note-title-input').addEventListener('input', persistNote);
+        document.getElementById('note-tags-input').addEventListener('input', persistNote);
+        document.getElementById('note-folder-select').addEventListener('change', persistNote);
+        editor.addEventListener('input', persistNote);
+
+        el.querySelectorAll('[data-cmd]').forEach(btn => btn.addEventListener('click', () => {
+          const [cmd, val] = btn.getAttribute('data-cmd').split(':');
+          document.execCommand(cmd, false, val || null);
+          persistNote();
+        }));
+        document.getElementById('btn-insert-checklist').addEventListener('click', () => {
+          document.execCommand('insertHTML', false, '<div><label><input type="checkbox" /> Action item</label></div>');
+          persistNote();
+        });
+        document.getElementById('btn-insert-table').addEventListener('click', () => {
+          document.execCommand('insertHTML', false, '<table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Item 1</td><td>0</td></tr></tbody></table>');
+          persistNote();
+        });
+        document.getElementById('btn-insert-code').addEventListener('click', () => {
+          document.execCommand('insertHTML', false, '<pre>// Code block\nSELECT * FROM assignments;</pre>');
+          persistNote();
+        });
+        document.getElementById('btn-insert-math').addEventListener('click', () => {
+          document.execCommand('insertHTML', false, '<div class="p-2 my-2 rounded bg-purple-500/10 border border-purple-500/30 font-mono text-xs">Formula: NPV = Σ [ CF_t / (1 + r)^t ] - Initial_Investment</div>');
+          persistNote();
+        });
+        document.getElementById('note-image-input').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            document.execCommand('insertHTML', false, `<img src="${ev.target.result}" alt="${escapeHtml(file.name)}" class="max-w-full rounded-xl my-2" />`);
+            persistNote();
+          };
+          reader.readAsDataURL(file);
+        });
+        document.getElementById('btn-save-note-version').addEventListener('click', () => {
+          note.version_history.unshift({ saved_at: new Date().toISOString(), label: `v${note.version_history.length + 1}`, content_html: note.content_html });
+          saveState(); renderKnowledgeHub(el); showToast('Version snapshot saved', 'success');
+        });
+        el.querySelectorAll('[data-restore-nver]').forEach(b => b.addEventListener('click', () => {
+          const v = note.version_history[Number(b.getAttribute('data-restore-nver'))];
+          if (v) { note.content_html = v.content_html; saveState(); renderKnowledgeHub(el); showToast(`Restored ${v.label}`, 'info'); }
+        }));
+        document.getElementById('btn-export-note-md').addEventListener('click', () => {
+          const md = `# ${note.title}\n\nTags: ${note.tags.join(', ')}\n\n${editor.innerText}`;
+          downloadBlob(new Blob([md], { type: 'text/markdown' }), `${note.title.replace(/\s+/g, '_')}.md`);
+          showToast('Exported Markdown', 'success');
+        });
+        document.getElementById('btn-export-note-pdf').addEventListener('click', () => window.print());
+        document.getElementById('btn-delete-note').addEventListener('click', () => {
+          STATE.notes = STATE.notes.filter(n => n.id !== note.id);
+          activeNoteId = STATE.notes[0]?.id || null;
+          saveState(); renderKnowledgeHub(el); showToast('Note deleted', 'info');
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. MODULE 3: RESEARCH HUB (APA & HARVARD FROM PROVIDED DETAILS ONLY)
+    // =========================================================================
+    let activeResearchId = STATE.research_projects[0]?.id || null;
+
+    function formatAPA(s) {
+      return `${s.authors} (${s.publication_year}). ${s.title}. ${s.journal_or_publisher ? s.journal_or_publisher + (s.volume_issue_pages ? ', ' + s.volume_issue_pages : '') + '.' : ''} ${s.url_or_doi || ''}`.trim();
+    }
+    function formatHarvard(s) {
+      return `${s.authors} (${s.publication_year}) '${s.title}', ${s.journal_or_publisher ? s.journal_or_publisher + (s.volume_issue_pages ? ', ' + s.volume_issue_pages : '') + '.' : ''} ${s.url_or_doi ? 'Available at: ' + s.url_or_doi + '.' : ''}`.trim();
+    }
+
+    function renderResearchHub(el) {
+      if (!activeResearchId && STATE.research_projects.length) activeResearchId = STATE.research_projects[0].id;
+      const proj = STATE.research_projects.find(r => r.id === activeResearchId);
+      const sources = proj ? STATE.research_sources.filter(s => s.research_project_id === proj.id) : [];
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-4 glass-panel rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-sm">Research Projects</h3>
+              <button id="btn-new-research" type="button" class="px-2.5 py-1 rounded-lg bg-accent-violet text-white text-xs font-semibold">+ New Study</button>
+            </div>
+            <div class="space-y-2">
+              ${STATE.research_projects.map(r => `
+                <button type="button" data-res-id="${r.id}" class="w-full text-left p-3 rounded-xl border transition ${r.id === activeResearchId ? 'bg-purple-500/15 border-purple-500/40' : 'bg-slate-50 dark:bg-navy-900/60 border-slate-200 dark:border-slate-800'}">
+                  <div class="font-semibold text-xs">${escapeHtml(r.title)}</div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
+                    <span>${escapeHtml(r.status)}</span>
+                    <span>${r.progress_pct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-slate-300 dark:bg-slate-700 mt-1 overflow-hidden">
+                    <div class="h-full bg-accent-blue" style="width:${r.progress_pct}%"></div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-8">
+            ${proj ? `
+              <div class="glass-panel rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 class="text-lg font-bold">${escapeHtml(proj.title)}</h2>
+                    <p class="text-xs text-slate-500">Structured Academic Research Workspace</p>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <label class="flex items-center gap-2">Progress:
+                      <input id="res-progress-range" type="range" min="0" max="100" value="${proj.progress_pct}" class="w-24 accent-purple-500" />
+                      <span class="font-semibold">${proj.progress_pct}%</span>
+                    </label>
+                    <button id="btn-save-research" type="button" class="px-3 py-1.5 rounded-lg bg-accent-blue text-white font-semibold">Save Study</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <label class="block font-semibold mb-1">Research Question</label>
+                    <textarea id="res-question" rows="3" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">${escapeHtml(proj.research_question)}</textarea>
+                  </div>
+                  <div>
+                    <label class="block font-semibold mb-1">Research Objectives</label>
+                    <textarea id="res-objectives" rows="3" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">${escapeHtml(proj.objectives)}</textarea>
+                  </div>
+                  <div>
+                    <label class="block font-semibold mb-1">Literature Review</label>
+                    <textarea id="res-lit" rows="3" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">${escapeHtml(proj.literature_review)}</textarea>
+                  </div>
+                  <div>
+                    <label class="block font-semibold mb-1">Methodology</label>
+                    <textarea id="res-method" rows="3" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">${escapeHtml(proj.methodology)}</textarea>
+                  </div>
+                  <div class="md:col-span-2">
+                    <label class="block font-semibold mb-1">Research Findings &amp; Report Editor</label>
+                    <textarea id="res-findings" rows="4" class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">${escapeHtml(proj.findings)}</textarea>
+                  </div>
+                </div>
+
+                <!-- References & Bibliography (User-provided sources only) -->
+                <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-semibold text-sm">References &amp; Bibliography (APA / Harvard)</h4>
+                    <button id="btn-add-source" type="button" class="px-2.5 py-1.5 rounded-lg bg-accent-violet text-white text-xs font-semibold">+ Add Source</button>
+                  </div>
+                  <div class="space-y-2 text-xs">
+                    ${sources.map(s => `
+                      <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-800 space-y-1">
+                        <div><span class="font-semibold text-accent-purple">APA:</span> ${escapeHtml(formatAPA(s))}</div>
+                        <div><span class="font-semibold text-accent-blue">Harvard:</span> ${escapeHtml(formatHarvard(s))}</div>
+                      </div>
+                    `).join('') || '<p class="text-xs text-slate-500">Add a verified source to generate APA and Harvard citations.</p>'}
+                  </div>
+                </div>
+              </div>
+            ` : '<p class="text-sm text-slate-500">No research project selected.</p>'}
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-res-id]').forEach(b => b.addEventListener('click', () => {
+        activeResearchId = b.getAttribute('data-res-id');
+        renderResearchHub(el);
+      }));
+      document.getElementById('btn-new-research')?.addEventListener('click', () => {
+        openModal('New Research Project', `
+          <form id="form-new-res" class="space-y-3">
+            <div><label class="block text-xs font-medium mb-1">Study Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+            <div><label class="block text-xs font-medium mb-1">Research Question</label><textarea name="question" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700"></textarea></div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white text-xs font-semibold">Create Research Study</button>
+          </form>
+        `);
+        document.getElementById('form-new-res').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const nr = { id: uid('res'), subject_id: STATE.subjects[0]?.id || null, title: fd.get('title').trim(), research_question: fd.get('question').trim(), objectives: '', literature_review: '', methodology: '', findings: '', report_content: '', progress_pct: 10, status: 'Planning', created_at: new Date().toISOString() };
+          STATE.research_projects.unshift(nr);
+          activeResearchId = nr.id;
+          saveState(); closeModal(); renderResearchHub(el); showToast('Research project created', 'success');
+        });
+      });
+
+      if (proj) {
+        document.getElementById('btn-save-research').addEventListener('click', () => {
+          proj.progress_pct = Number(document.getElementById('res-progress-range').value);
+          proj.research_question = document.getElementById('res-question').value;
+          proj.objectives = document.getElementById('res-objectives').value;
+          proj.literature_review = document.getElementById('res-lit').value;
+          proj.methodology = document.getElementById('res-method').value;
+          proj.findings = document.getElementById('res-findings').value;
+          saveState(); renderResearchHub(el); showToast('Research study saved', 'success');
+        });
+        document.getElementById('btn-add-source').addEventListener('click', () => {
+          openModal('Add Verified Source (APA & Harvard)', `
+            <form id="form-add-src" class="space-y-3 text-xs">
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block font-medium mb-1">Author(s)</label><input name="authors" required placeholder="Porter, M. E." class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+                <div><label class="block font-medium mb-1">Year</label><input name="year" required placeholder="2008" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+              </div>
+              <div><label class="block font-medium mb-1">Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="block font-medium mb-1">Journal / Publisher</label><input name="journal" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+                <div><label class="block font-medium mb-1">Volume / Pages / Edition</label><input name="vol" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+              </div>
+              <div><label class="block font-medium mb-1">URL or DOI</label><input name="url" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Add Source</button>
+            </form>
+          `);
+          document.getElementById('form-add-src').addEventListener('submit', e => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            STATE.research_sources.push({
+              id: uid('src'),
+              research_project_id: proj.id,
+              authors: fd.get('authors').trim(),
+              publication_year: fd.get('year').trim(),
+              title: fd.get('title').trim(),
+              journal_or_publisher: fd.get('journal').trim(),
+              volume_issue_pages: fd.get('vol').trim(),
+              url_or_doi: fd.get('url').trim()
+            });
+            saveState(); closeModal(); renderResearchHub(el); showToast('Source added to bibliography', 'success');
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. SHARED DOCUMENT UPLOAD, PREVIEW & VERSIONING ENGINE
+    // =========================================================================
+    function handleFileUploadList(fileList, options = {}) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      let added = 0;
+      files.forEach(file => {
+        const ext = getExt(file.name);
+        if (!ALLOWED_EXTENSIONS.has(ext)) {
+          showToast(`Blocked unsupported file: ${file.name}`, 'error');
+          return;
+        }
+        const maxMb = STATE.user_settings.max_upload_size_mb || 50;
+        if (file.size > maxMb * 1024 * 1024) {
+          showToast(`File too large (>${maxMb}MB): ${file.name}`, 'error');
+          return;
+        }
+        const fileId = uid('file');
+        const category = classifyFileByExtension(file.name);
+        const reader = new FileReader();
+        reader.onload = ev => {
+          FILE_BLOBS[fileId] = { dataUrl: ev.target.result, blob: file, name: file.name, type: file.type };
+        };
+        reader.readAsDataURL(file);
+
+        const rec = {
+          id: fileId,
+          folder_id: options.folder_id || null,
+          original_filename: file.name,
+          display_name: file.name,
+          file_extension: ext,
+          mime_type: file.type || 'application/octet-stream',
+          category,
+          file_size_bytes: file.size,
+          tags: options.tags || [ext],
+          linked_records: options.assignment_id ? [options.assignment_id] : [],
+          last_opened_at: new Date().toISOString(),
+          created_at: new Date().toISOString()
+        };
+        STATE.uploaded_files.push(rec);
+
+        if (options.assignment_id) {
+          let adoc = STATE.assignment_documents.find(d => d.assignment_id === options.assignment_id && d.id === options.replace_adoc_id);
+          if (!adoc) {
+            adoc = { id: uid('adoc'), assignment_id: options.assignment_id, uploaded_file_id: fileId, current_version: 1, created_at: new Date().toISOString() };
+            STATE.assignment_documents.push(adoc);
+            STATE.document_versions.push({
+              id: uid('dver'),
+              assignment_document_id: adoc.id,
+              uploaded_file_id: fileId,
+              version_number: 1,
+              version_notes: options.version_notes || 'Initial upload',
+              created_at: new Date().toISOString()
+            });
+          } else {
+            adoc.current_version += 1;
+            adoc.uploaded_file_id = fileId;
+            STATE.document_versions.push({
+              id: uid('dver'),
+              assignment_document_id: adoc.id,
+              uploaded_file_id: fileId,
+              version_number: adoc.current_version,
+              version_notes: options.version_notes || `Version ${adoc.current_version} upload`,
+              created_at: new Date().toISOString()
+            });
+          }
+          const asg = STATE.assignments.find(a => a.id === options.assignment_id);
+          if (asg) {
+            asg.submission_history.unshift({ date: new Date().toISOString().slice(0, 10), action: `Uploaded ${file.name} (v${adoc.current_version})` });
+          }
+        }
+        added += 1;
+      });
+      if (added) {
+        saveState();
+        showToast(`Uploaded ${added} document(s)`, 'success');
+      }
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadUploadedFile(fileId) {
+      const f = STATE.uploaded_files.find(x => x.id === fileId);
+      if (!f) return;
+      const stored = FILE_BLOBS[fileId];
+      if (stored && stored.blob) {
+        downloadBlob(stored.blob, f.display_name);
+        showToast(`Downloading ${f.display_name}`, 'info');
+      } else {
+        const placeholder = new Blob([`MBA OS Document Record\nFilename: ${f.display_name}\nCategory: ${f.category}\nUploaded: ${f.created_at}\n`], { type: 'text/plain' });
+        downloadBlob(placeholder, f.display_name);
+        showToast(`Downloaded metadata package for ${f.display_name}`, 'info');
+      }
+    }
+
+    function previewUploadedFile(fileId) {
+      const f = STATE.uploaded_files.find(x => x.id === fileId);
+      if (!f) return;
+      f.last_opened_at = new Date().toISOString();
+      saveState();
+
+      const stored = FILE_BLOBS[fileId];
+      let bodyHtml = '';
+      if (stored && stored.dataUrl) {
+        if (f.file_extension === 'pdf') {
+          bodyHtml = `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span>Embedded PDF Viewer · ${formatBytes(f.file_size_bytes)}</span>
+                <div class="flex gap-2">
+                  <button id="pdf-zoom-out" type="button" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">- Zoom</button>
+                  <button id="pdf-zoom-in" type="button" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">+ Zoom</button>
+                  <button id="prev-dl-btn" type="button" class="px-3 py-1 rounded bg-accent-blue text-white">Download</button>
+                </div>
+              </div>
+              <iframe id="pdf-frame" src="${stored.dataUrl}" class="w-full h-[60vh] rounded-xl border border-slate-700 bg-white"></iframe>
+            </div>
+          `;
+        } else if (['png', 'jpg', 'jpeg'].includes(f.file_extension)) {
+          bodyHtml = `<div class="space-y-3"><img src="${stored.dataUrl}" alt="${escapeHtml(f.display_name)}" class="max-w-full max-h-[60vh] mx-auto rounded-xl" /><button id="prev-dl-btn" type="button" class="px-3 py-1.5 rounded-lg bg-accent-blue text-white text-xs">Download Image</button></div>`;
+        } else if (['csv', 'txt'].includes(f.file_extension) && stored.blob) {
+          stored.blob.text().then(txt => {
+            const pre = document.getElementById('txt-preview-box');
+            if (pre) pre.textContent = txt.slice(0, 8000);
+          });
+          bodyHtml = `<div class="space-y-3"><pre id="txt-preview-box" class="p-3 rounded-xl bg-navy-900 text-slate-200 text-xs max-h-[55vh] overflow-auto">Loading preview...</pre><button id="prev-dl-btn" type="button" class="px-3 py-1.5 rounded-lg bg-accent-blue text-white text-xs">Download Original</button></div>`;
+        }
+      }
+
+      if (!bodyHtml) {
+        bodyHtml = `
+          <div class="p-6 rounded-xl bg-slate-100 dark:bg-navy-900 text-center space-y-3">
+            <i data-lucide="file-text" class="w-10 h-10 mx-auto text-accent-purple"></i>
+            <div class="font-semibold">${escapeHtml(f.display_name)}</div>
+            <p class="text-xs text-slate-500">Category: ${escapeHtml(f.category)} · Size: ${formatBytes(f.file_size_bytes)} · Uploaded: ${formatDate(f.created_at)}</p>
+            <p class="text-xs text-slate-400">In-browser binary rendering for .${escapeHtml(f.file_extension)} is unavailable; download the original file directly.</p>
+            <button id="prev-dl-btn" type="button" class="px-4 py-2 rounded-xl bg-accent-blue text-white text-xs font-semibold">Download Original File</button>
+          </div>
+        `;
+      }
+      openModal(`Preview: ${f.display_name}`, bodyHtml);
+      document.getElementById('prev-dl-btn')?.addEventListener('click', () => downloadUploadedFile(fileId));
+      let zoom = 100;
+      document.getElementById('pdf-zoom-in')?.addEventListener('click', () => {
+        zoom = Math.min(160, zoom + 15);
+        const fr = document.getElementById('pdf-frame');
+        if (fr) fr.style.transform = `scale(${zoom / 100})`;
+      });
+      document.getElementById('pdf-zoom-out')?.addEventListener('click', () => {
+        zoom = Math.max(70, zoom - 15);
+        const fr = document.getElementById('pdf-frame');
+        if (fr) fr.style.transform = `scale(${zoom / 100})`;
+      });
+    }
+
+    // =========================================================================
+    // 9. MODULE 4: ASSIGNMENT DOCUMENT MANAGER (HIGH PRIORITY)
+    // =========================================================================
+    let asgFilters = { search: '', subject: 'all', semester: 'all', status: 'all', fileType: 'all', year: 'all' };
+
+    function renderAssignments(el) {
+      const docs = STATE.uploaded_files;
+      const pdfCount = docs.filter(d => d.category === 'PDF Documents').length;
+      const wordCount = docs.filter(d => d.category === 'Word Documents').length;
+      const pptCount = docs.filter(d => d.category === 'PowerPoint Presentations').length;
+      const xlCount = docs.filter(d => d.category === 'Excel Spreadsheets').length;
+      const pendingCount = STATE.assignments.filter(a => !['Submitted', 'Completed'].includes(a.status)).length;
+      const submittedCount = STATE.assignments.filter(a => a.status === 'Submitted').length;
+      const completedCount = STATE.assignments.filter(a => a.status === 'Completed').length;
+
+      const filtered = STATE.assignments.filter(a => {
+        const q = asgFilters.search.toLowerCase();
+        const linkedDocIds = STATE.assignment_documents.filter(d => d.assignment_id === a.id).map(d => d.uploaded_file_id);
+        const linkedNames = linkedDocIds.map(fid => STATE.uploaded_files.find(u => u.id === fid)?.display_name || '').join(' ').toLowerCase();
+        if (q && !a.title.toLowerCase().includes(q) && !linkedNames.includes(q)) return false;
+        if (asgFilters.subject !== 'all' && a.subject_id !== asgFilters.subject) return false;
+        if (asgFilters.semester !== 'all' && a.semester_id !== asgFilters.semester) return false;
+        if (asgFilters.status !== 'all' && a.status !== asgFilters.status) return false;
+        if (asgFilters.year !== 'all' && a.academic_year !== asgFilters.year) return false;
+        if (asgFilters.fileType !== 'all') {
+          const hasCat = linkedDocIds.some(fid => STATE.uploaded_files.find(u => u.id === fid)?.category === asgFilters.fileType);
+          if (!hasCat) return false;
+        }
+        return true;
+      });
+
+      el.innerHTML = `
+        <div class="space-y-5">
+          <!-- Tracking Dashboard KPIs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            <div class="glass-panel rounded-xl p-3 text-center"><div class="text-lg font-bold">${docs.length}</div><div class="text-[11px] text-slate-500">Total Docs</div></div>
+            <div class="glass-panel rounded-xl p-3 text-center"><div class="text-lg font-bold text-rose-400">${pdfCount}</div><div class="text-[11px] text-slate-500">PDF</div></div>
+            <div class="glass-panel rounded-xl p-3 text-center"><div class="text-lg font-bold text-blue-400">${wordCount}</div><div class="text-[11px] text-slate-500">Word</div></div>
+            <div class="glass-panel rounded-xl p-3 text-center"><div class="text-lg font-bold text-amber-400">${pptCount}</div><div class="text-[11px] text-slate-500">PowerPoint</div></div>
+            <div class="glass-panel rounded-xl p-3 text-center"><div class="text-lg font-bold text-emerald-400">${xlCount}</div><div class="text-[11px] text-slate-500">Excel</div></div>
+            <div class="glass-panel rounded-xl p-3 text-center"><div class="text-lg font-bold text-purple-400">${pendingCount}</div><div class="text-[11px] text-slate-500">Pending</div></div>
+            <div class="glass-panel rounded-xl p-3 text-center"><div class="text-lg font-bold text-sky-400">${submittedCount}</div><div class="text-[11px] text-slate-500">Submitted</div></div>
+            <div class="glass-panel rounded-xl p-3 text-center"><div class="text-lg font-bold text-emerald-400">${completedCount}</div><div class="text-[11px] text-slate-500">Completed</div></div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center gap-2.5 text-xs">
+            <input id="asg-search" type="search" value="${escapeHtml(asgFilters.search)}" placeholder="Search assignment title or filename..."
+              class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700" />
+            <select id="asg-f-sub" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">
+              <option value="all">All Subjects</option>
+              ${STATE.subjects.map(s => `<option value="${s.id}" ${asgFilters.subject === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}
+            </select>
+            <select id="asg-f-sem" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">
+              <option value="all">All Semesters</option>
+              ${STATE.semesters.map(s => `<option value="${s.id}" ${asgFilters.semester === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}
+            </select>
+            <select id="asg-f-status" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">
+              <option value="all">All Statuses</option>
+              ${ASSIGNMENT_STATUSES.map(st => `<option value="${st}" ${asgFilters.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+            <select id="asg-f-type" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">
+              <option value="all">All File Types</option>
+              <option value="PDF Documents" ${asgFilters.fileType === 'PDF Documents' ? 'selected' : ''}>PDF Documents</option>
+              <option value="Word Documents" ${asgFilters.fileType === 'Word Documents' ? 'selected' : ''}>Word Documents</option>
+              <option value="PowerPoint Presentations" ${asgFilters.fileType === 'PowerPoint Presentations' ? 'selected' : ''}>PowerPoint</option>
+              <option value="Excel Spreadsheets" ${asgFilters.fileType === 'Excel Spreadsheets' ? 'selected' : ''}>Excel</option>
+              <option value="CSV Data Files" ${asgFilters.fileType === 'CSV Data Files' ? 'selected' : ''}>CSV</option>
+            </select>
+            <button id="btn-new-asg" type="button" class="px-3.5 py-2 rounded-xl bg-accent-violet text-white font-semibold hover:bg-purple-600">+ New Assignment</button>
+          </div>
+
+          <!-- Assignment Cards -->
+          <div class="space-y-4">
+            ${filtered.map(a => {
+              const sub = STATE.subjects.find(s => s.id === a.subject_id);
+              const sem = STATE.semesters.find(s => s.id === a.semester_id);
+              const adocs = STATE.assignment_documents.filter(d => d.assignment_id === a.id);
+              return `
+                <div class="glass-panel rounded-2xl p-5 space-y-4">
+                  <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-base font-bold">${escapeHtml(a.title)}</h3>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-400">${escapeHtml(a.priority)}</span>
+                      </div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        ${sub ? escapeHtml(sub.name) : 'General'} · ${sem ? escapeHtml(sem.name) : ''} (${escapeHtml(a.academic_year)}) · Faculty: ${escapeHtml(a.faculty_name || 'N/A')} · Deadline: <strong class="text-amber-400">${formatDate(a.submission_deadline)}</strong>
+                      </div>
+                      <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">${escapeHtml(a.description)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 text-xs">
+                      <select data-asg-status="${a.id}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700 font-medium">
+                        ${ASSIGNMENT_STATUSES.map(st => `<option value="${st}" ${a.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                      <button type="button" data-del-asg="${a.id}" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15" title="Delete assignment"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  </div>
+
+                  <!-- Assignment Document Section & Version History -->
+                  <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-xs font-semibold">Attached Documents &amp; Version History</span>
+                      <label class="px-2.5 py-1.5 rounded-lg bg-accent-blue text-white text-xs font-semibold cursor-pointer hover:bg-blue-600">
+                        + Upload Document <input type="file" multiple data-asg-upload="${a.id}" class="hidden" />
+                      </label>
+                    </div>
+
+                    ${adocs.length ? adocs.map(ad => {
+                      const fileRec = STATE.uploaded_files.find(u => u.id === ad.uploaded_file_id);
+                      const versions = STATE.document_versions.filter(v => v.assignment_document_id === ad.id).sort((x, y) => y.version_number - x.version_number);
+                      return `
+                        <div class="p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 space-y-2">
+                          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div>
+                              <span class="font-semibold">${fileRec ? escapeHtml(fileRec.display_name) : 'Document'}</span>
+                              <span class="ml-2 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px]">Current v${ad.current_version}</span>
+                              <span class="ml-1 text-slate-500">${fileRec ? `${escapeHtml(fileRec.category)} · ${formatBytes(fileRec.file_size_bytes)}` : ''}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                              ${fileRec ? `<button type="button" data-prev-file="${fileRec.id}" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">Preview</button>` : ''}
+                              ${fileRec ? `<button type="button" data-dl-file="${fileRec.id}" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">Download</button>` : ''}
+                              <label class="px-2 py-1 rounded bg-purple-500/15 text-purple-400 cursor-pointer hover:bg-purple-500/25">
+                                Upload New Version <input type="file" data-replace-adoc="${ad.id}" data-asg-id="${a.id}" class="hidden" />
+                              </label>
+                            </div>
+                          </div>
+                          <div class="pl-3 border-l-2 border-purple-500/30 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+                            ${versions.map(v => {
+                              const vf = STATE.uploaded_files.find(u => u.id === v.uploaded_file_id);
+                              return `<div class="flex flex-wrap items-center justify-between gap-2">
+                                <span><strong>v${v.version_number}</strong> · ${vf ? escapeHtml(vf.display_name) : ''} · ${vf ? formatBytes(vf.file_size_bytes) : ''} · ${formatDate(v.created_at)} — <em>${escapeHtml(v.version_notes)}</em></span>
+                                ${vf ? `<button type="button" data-dl-file="${vf.id}" class="text-accent-blue hover:underline">Get v${v.version_number}</button>` : ''}
+                              </div>`;
+                            }).join('')}
+                          </div>
+                        </div>
+                      `;
+                    }).join('') : '<p class="text-xs text-slate-500">No documents attached yet. Upload PDF, DOCX, PPTX, XLSX, or CSV files.</p>'}
+                  </div>
+                </div>
+              `;
+            }).join('') || '<div class="glass-panel rounded-2xl p-8 text-center text-sm text-slate-500">No assignments match the selected filters.</div>'}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('asg-search').addEventListener('input', e => { asgFilters.search = e.target.value; renderAssignments(el); });
+      document.getElementById('asg-f-sub').addEventListener('change', e => { asgFilters.subject = e.target.value; renderAssignments(el); });
+      document.getElementById('asg-f-sem').addEventListener('change', e => { asgFilters.semester = e.target.value; renderAssignments(el); });
+      document.getElementById('asg-f-status').addEventListener('change', e => { asgFilters.status = e.target.value; renderAssignments(el); });
+      document.getElementById('asg-f-type').addEventListener('change', e => { asgFilters.fileType = e.target.value; renderAssignments(el); });
+
+      el.querySelectorAll('[data-asg-status]').forEach(sel => sel.addEventListener('change', e => {
+        const a = STATE.assignments.find(x => x.id === sel.getAttribute('data-asg-status'));
+        if (a) {
+          a.status = e.target.value;
+          a.submission_history.unshift({ date: new Date().toISOString().slice(0, 10), action: `Status changed to ${a.status}` });
+          saveState(); showToast(`Status updated to ${a.status}`, 'success'); renderAssignments(el);
+        }
+      }));
+      el.querySelectorAll('[data-del-asg]').forEach(b => b.addEventListener('click', () => {
+        const id = b.getAttribute('data-del-asg');
+        STATE.assignments = STATE.assignments.filter(x => x.id !== id);
+        saveState(); renderAssignments(el); showToast('Assignment deleted', 'info');
+      }));
+      el.querySelectorAll('[data-asg-upload]').forEach(inp => inp.addEventListener('change', e => {
+        handleFileUploadList(e.target.files, { assignment_id: inp.getAttribute('data-asg-upload') });
+        renderAssignments(el);
+      }));
+      el.querySelectorAll('[data-replace-adoc]').forEach(inp => inp.addEventListener('change', e => {
+        handleFileUploadList(e.target.files, {
+          assignment_id: inp.getAttribute('data-asg-id'),
+          replace_adoc_id: inp.getAttribute('data-replace-adoc'),
+          version_notes: 'Uploaded newer version'
+        });
+        renderAssignments(el);
+      }));
+      el.querySelectorAll('[data-prev-file]').forEach(b => b.addEventListener('click', () => previewUploadedFile(b.getAttribute('data-prev-file'))));
+      el.querySelectorAll('[data-dl-file]').forEach(b => b.addEventListener('click', () => downloadUploadedFile(b.getAttribute('data-dl-file'))));
+
+      document.getElementById('btn-new-asg').addEventListener('click', () => {
+        openModal('Create New Assignment', `
+          <form id="form-new-asg" class="space-y-3 text-xs">
+            <div><label class="block font-medium mb-1">Assignment Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-medium mb-1">Subject</label><select name="subject_id" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700">${STATE.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('')}</select></div>
+              <div><label class="block font-medium mb-1">Semester</label><select name="semester_id" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700">${STATE.semesters.map(s => `<option value="${s.id}" ${s.is_current ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('')}</select></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div><label class="block font-medium mb-1">Deadline</label><input name="deadline" type="date" required value="2026-12-05" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+              <div><label class="block font-medium mb-1">Priority</label><select name="priority" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+              <div><label class="block font-medium mb-1">Faculty (Optional)</label><input name="faculty" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+            </div>
+            <div><label class="block font-medium mb-1">Description</label><textarea name="description" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700"></textarea></div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Save Assignment</button>
+          </form>
+        `);
+        document.getElementById('form-new-asg').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          STATE.assignments.unshift({
+            id: uid('asg'),
+            title: fd.get('title').trim(),
+            subject_id: fd.get('subject_id'),
+            semester_id: fd.get('semester_id'),
+            academic_year: '2026-27',
+            description: fd.get('description').trim(),
+            faculty_name: fd.get('faculty').trim(),
+            assigned_date: new Date().toISOString().slice(0, 10),
+            submission_deadline: fd.get('deadline'),
+            priority: fd.get('priority'),
+            status: 'Not Started',
+            notes: '',
+            submission_history: [],
+            created_at: new Date().toISOString()
+          });
+          saveState(); closeModal(); renderAssignments(el); showToast('Assignment created', 'success');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 10. MODULE 5: CENTRALIZED DOCUMENT MANAGER
+    // =========================================================================
+    let docFilter = { search: '', category: 'all' };
+
+    function renderDocumentManager(el) {
+      const totalBytes = STATE.uploaded_files.reduce((s, f) => s + (f.file_size_bytes || 0), 0);
+      const filtered = STATE.uploaded_files.filter(f => {
+        const q = docFilter.search.toLowerCase();
+        const matchQ = !q || f.display_name.toLowerCase().includes(q) || f.tags.join(',').toLowerCase().includes(q);
+        const matchCat = docFilter.category === 'all' || f.category === docFilter.category;
+        return matchQ && matchCat;
+      });
+
+      el.innerHTML = `
+        <div class="space-y-5">
+          <!-- Drag-and-Drop Zone -->
+          <div id="doc-dropzone" class="glass-panel rounded-2xl p-6 border-2 border-dashed border-purple-500/40 text-center space-y-2 transition hover:border-accent-blue">
+            <i data-lucide="upload-cloud" class="w-8 h-8 mx-auto text-accent-purple"></i>
+            <div class="text-sm font-semibold">Drag &amp; Drop Academic Documents Here</div>
+            <p class="text-xs text-slate-500">Supports PDF, DOCX, PPTX, XLSX, CSV, TXT, JPG, PNG, ZIP · Automatic extension classification (No AI)</p>
+            <label class="inline-block mt-2 px-4 py-2 rounded-xl bg-accent-violet text-white text-xs font-semibold cursor-pointer hover:bg-purple-600">
+              Browse Files <input id="doc-browse-input" type="file" multiple class="hidden" />
+            </label>
+          </div>
+
+          <!-- Storage & Filters -->
+          <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2 flex-1">
+              <input id="doc-search" type="search" value="${escapeHtml(docFilter.search)}" placeholder="Search filename or tag..."
+                class="min-w-[200px] flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700" />
+              <select id="doc-cat" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700">
+                <option value="all">All Categories</option>
+                <option value="PDF Documents" ${docFilter.category === 'PDF Documents' ? 'selected' : ''}>PDF Documents</option>
+                <option value="Word Documents" ${docFilter.category === 'Word Documents' ? 'selected' : ''}>Word Documents</option>
+                <option value="PowerPoint Presentations" ${docFilter.category === 'PowerPoint Presentations' ? 'selected' : ''}>PowerPoint Presentations</option>
+                <option value="Excel Spreadsheets" ${docFilter.category === 'Excel Spreadsheets' ? 'selected' : ''}>Excel Spreadsheets</option>
+                <option value="CSV Data Files" ${docFilter.category === 'CSV Data Files' ? 'selected' : ''}>CSV Data Files</option>
+                <option value="Images" ${docFilter.category === 'Images' ? 'selected' : ''}>Images</option>
+                <option value="Other Documents" ${docFilter.category === 'Other Documents' ? 'selected' : ''}>Other Documents</option>
+              </select>
+            </div>
+            <div class="text-slate-500">Storage Used: <strong class="text-slate-200">${formatBytes(totalBytes)}</strong> / 500 MB</div>
+          </div>
+
+          <!-- Files Table -->
+          <div class="glass-panel rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 dark:bg-navy-900/90 text-slate-500 uppercase text-[10px]">
+                  <tr>
+                    <th class="p-3.5">Filename</th>
+                    <th class="p-3.5">Category</th>
+                    <th class="p-3.5">Size</th>
+                    <th class="p-3.5">Uploaded</th>
+                    <th class="p-3.5">Linked Records</th>
+                    <th class="p-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  ${filtered.map(f => `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-navy-900/40">
+                      <td class="p-3.5 font-medium">${escapeHtml(f.display_name)}</td>
+                      <td class="p-3.5"><span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 text-[10px]">${escapeHtml(f.category)}</span></td>
+                      <td class="p-3.5">${formatBytes(f.file_size_bytes)}</td>
+                      <td class="p-3.5">${formatDate(f.created_at)}</td>
+                      <td class="p-3.5">${f.linked_records.length} linked</td>
+                      <td class="p-3.5 text-right space-x-1.5">
+                        <button type="button" data-doc-prev="${f.id}" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700">Preview</button>
+                        <button type="button" data-doc-dl="${f.id}" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700">Download</button>
+                        <button type="button" data-doc-link="${f.id}" class="px-2 py-1 rounded bg-purple-500/15 text-purple-400">Link</button>
+                        <button type="button" data-doc-ren="${f.id}" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-800">Rename</button>
+                        <button type="button" data-doc-del="${f.id}" class="px-2 py-1 rounded text-rose-400 hover:bg-rose-500/15">Delete</button>
+                      </td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-500">No files found.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const dz = document.getElementById('doc-dropzone');
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-accent-blue'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('border-accent-blue'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault(); dz.classList.remove('border-accent-blue');
+        handleFileUploadList(e.dataTransfer.files);
+        renderDocumentManager(el);
+      });
+      document.getElementById('doc-browse-input').addEventListener('change', e => {
+        handleFileUploadList(e.target.files);
+        renderDocumentManager(el);
+      });
+      document.getElementById('doc-search').addEventListener('input', e => { docFilter.search = e.target.value; renderDocumentManager(el); });
+      document.getElementById('doc-cat').addEventListener('change', e => { docFilter.category = e.target.value; renderDocumentManager(el); });
+
+      el.querySelectorAll('[data-doc-prev]').forEach(b => b.addEventListener('click', () => previewUploadedFile(b.getAttribute('data-doc-prev'))));
+      el.querySelectorAll('[data-doc-dl]').forEach(b => b.addEventListener('click', () => downloadUploadedFile(b.getAttribute('data-doc-dl'))));
+      el.querySelectorAll('[data-doc-del]').forEach(b => b.addEventListener('click', () => {
+        const id = b.getAttribute('data-doc-del');
+        STATE.uploaded_files = STATE.uploaded_files.filter(f => f.id !== id);
+        saveState(); renderDocumentManager(el); showToast('Document deleted', 'info');
+      }));
+      el.querySelectorAll('[data-doc-ren]').forEach(b => b.addEventListener('click', () => {
+        const f = STATE.uploaded_files.find(x => x.id === b.getAttribute('data-doc-ren'));
+        if (!f) return;
+        openModal('Rename Document', `
+          <form id="form-ren-doc" class="space-y-3 text-xs">
+            <input name="name" required value="${escapeHtml(f.display_name)}" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Save Name</button>
+          </form>
+        `);
+        document.getElementById('form-ren-doc').addEventListener('submit', e => {
+          e.preventDefault();
+          f.display_name = new FormData(e.target).get('name').trim();
+          saveState(); closeModal(); renderDocumentManager(el); showToast('Renamed document', 'success');
+        });
+      }));
+      el.querySelectorAll('[data-doc-link]').forEach(b => b.addEventListener('click', () => {
+        const f = STATE.uploaded_files.find(x => x.id === b.getAttribute('data-doc-link'));
+        if (!f) return;
+        const targets = [
+          ...STATE.assignments.map(a => ({ id: a.id, label: `Assignment: ${a.title}` })),
+          ...STATE.projects.map(p => ({ id: p.id, label: `Project: ${p.title}` })),
+          ...STATE.research_projects.map(r => ({ id: r.id, label: `Research: ${r.title}` }))
+        ];
+        openModal(`Link "${f.display_name}" Without Duplicating`, `
+          <form id="form-link-doc" class="space-y-3 text-xs">
+            <div class="space-y-1.5 max-h-60 overflow-y-auto">
+              ${targets.map(t => `
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-100 dark:bg-navy-900">
+                  <input type="checkbox" name="target" value="${t.id}" ${f.linked_records.includes(t.id) ? 'checked' : ''} />
+                  <span>${escapeHtml(t.label)}</span>
+                </label>
+              `).join('')}
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Save Links</button>
+          </form>
+        `);
+        document.getElementById('form-link-doc').addEventListener('submit', e => {
+          e.preventDefault();
+          f.linked_records = Array.from(e.target.querySelectorAll('input[name="target"]:checked')).map(c => c.value);
+          saveState(); closeModal(); renderDocumentManager(el); showToast('Updated cross-record links', 'success');
+        });
+      }));
+    }
+
+    // =========================================================================
+    // 11. MODULE 6: PROJECT STUDIO (KANBAN + MILESTONES)
+    // =========================================================================
+    let activeProjectId = STATE.projects[0]?.id || null;
+    const KANBAN_COLS = ['To Do', 'In Progress', 'Review', 'Done'];
+
+    function renderProjectStudio(el) {
+      if (!activeProjectId && STATE.projects.length) activeProjectId = STATE.projects[0].id;
+      const proj = STATE.projects.find(p => p.id === activeProjectId);
+      const tasks = proj ? STATE.project_tasks.filter(t => t.project_id === proj.id) : [];
+
+      el.innerHTML = `
+        <div class="space-y-5">
+          <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${STATE.projects.map(p => `
+                <button type="button" data-sel-proj="${p.id}" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${p.id === activeProjectId ? 'bg-accent-violet text-white' : 'bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700'}">
+                  ${escapeHtml(p.title)} <span class="opacity-75">(${escapeHtml(p.category)})</span>
+                </button>
+              `).join('')}
+            </div>
+            <button id="btn-new-proj" type="button" class="px-3 py-1.5 rounded-xl bg-accent-blue text-white text-xs font-semibold">+ New Project</button>
+          </div>
+
+          ${proj ? `
+            <div class="glass-panel rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-lg font-bold">${escapeHtml(proj.title)}</h2>
+                  <p class="text-xs text-slate-500">${escapeHtml(proj.category)} · Deadline: ${formatDate(proj.deadline)} · ${escapeHtml(proj.description)}</p>
+                </div>
+                <button id="btn-add-ptask" type="button" class="px-3 py-1.5 rounded-xl bg-accent-violet text-white text-xs font-semibold">+ Add Kanban Task</button>
+              </div>
+
+              <!-- Kanban Board -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${KANBAN_COLS.map(col => {
+                  const colTasks = tasks.filter(t => t.kanban_column === col);
+                  return `
+                    <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                      <div class="flex items-center justify-between text-xs font-bold">
+                        <span>${col}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800">${colTasks.length}</span>
+                      </div>
+                      ${colTasks.map(t => `
+                        <div class="p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+                          <div class="font-semibold">${escapeHtml(t.title)}</div>
+                          <div class="flex items-center justify-between text-[10px] text-slate-500">
+                            <span>${escapeHtml(t.priority)}</span>
+                            <select data-move-task="${t.id}" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700">
+                              ${KANBAN_COLS.map(c => `<option value="${c}" ${t.kanban_column === c ? 'selected' : ''}>${c}</option>`).join('')}
+                            </select>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      el.querySelectorAll('[data-sel-proj]').forEach(b => b.addEventListener('click', () => {
+        activeProjectId = b.getAttribute('data-sel-proj');
+        renderProjectStudio(el);
+      }));
+      el.querySelectorAll('[data-move-task]').forEach(sel => sel.addEventListener('change', e => {
+        const t = STATE.project_tasks.find(x => x.id === sel.getAttribute('data-move-task'));
+        if (t) { t.kanban_column = e.target.value; saveState(); renderProjectStudio(el); }
+      }));
+      document.getElementById('btn-new-proj')?.addEventListener('click', () => {
+        openModal('New Project', `
+          <form id="form-new-proj" class="space-y-3 text-xs">
+            <div><label class="block font-medium mb-1">Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-medium mb-1">Category</label><select name="category" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700"><option>Academic</option><option>Personal</option><option>Professional</option><option>Business</option><option>Startup</option></select></div>
+              <div><label class="block font-medium mb-1">Deadline</label><input name="deadline" type="date" value="2026-12-20" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+            </div>
+            <div><label class="block font-medium mb-1">Description</label><textarea name="description" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700"></textarea></div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Create Project</button>
+          </form>
+        `);
+        document.getElementById('form-new-proj').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const np = { id: uid('proj'), category: fd.get('category'), title: fd.get('title').trim(), description: fd.get('description').trim(), documentation: '', deadline: fd.get('deadline'), progress_pct: 0, status: 'Active', created_at: new Date().toISOString() };
+          STATE.projects.unshift(np);
+          activeProjectId = np.id;
+          saveState(); closeModal(); renderProjectStudio(el); showToast('Project created', 'success');
+        });
+      });
+      document.getElementById('btn-add-ptask')?.addEventListener('click', () => {
+        openModal('Add Kanban Task', `
+          <form id="form-ptask" class="space-y-3 text-xs">
+            <div><label class="block font-medium mb-1">Task Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-medium mb-1">Column</label><select name="col" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700">${KANBAN_COLS.map(c => `<option>${c}</option>`).join('')}</select></div>
+              <div><label class="block font-medium mb-1">Priority</label><select name="priority" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-300 dark:border-slate-700"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Add Task</button>
+          </form>
+        `);
+        document.getElementById('form-ptask').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          STATE.project_tasks.push({ id: uid('pt'), project_id: proj.id, title: fd.get('title').trim(), kanban_column: fd.get('col'), priority: fd.get('priority'), due_date: '' });
+          saveState(); closeModal(); renderProjectStudio(el); showToast('Task added', 'success');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 12. MODULE 7: PYTHON LAB (HONEST EXECUTION BOUNDARY)
+    // =========================================================================
+    let activePyId = STATE.coding_files[0]?.id || null;
+
+    function renderPythonLab(el) {
+      if (!activePyId && STATE.coding_files.length) activePyId = STATE.coding_files[0].id;
+      const file = STATE.coding_files.find(f => f.id === activePyId);
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-3 glass-panel rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-sm">Python Files</h3>
+              <button id="btn-new-py" type="button" class="px-2.5 py-1 rounded-lg bg-accent-violet text-white text-xs font-semibold">+ File</button>
+            </div>
+            <div class="space-y-1.5">
+              ${STATE.coding_files.map(f => `
+                <button type="button" data-py-id="${f.id}" class="w-full text-left px-3 py-2 rounded-xl text-xs font-mono ${f.id === activePyId ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40' : 'bg-slate-100 dark:bg-navy-900'}">${escapeHtml(f.filename)}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="lg:col-span-9 glass-panel rounded-2xl p-5 space-y-4">
+            ${file ? `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-sm font-semibold">${escapeHtml(file.filename)}</span>
+                <div class="flex gap-2 text-xs">
+                  <button id="btn-save-py" type="button" class="px-3 py-1.5 rounded-xl bg-accent-blue text-white font-semibold">Save Code</button>
+                  <button id="btn-run-py" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-semibold flex items-center gap-1.5"><i data-lucide="play" class="w-3.5 h-3.5"></i> Run</button>
+                </div>
+              </div>
+              <textarea id="py-editor" rows="14" spellcheck="false" class="w-full p-4 rounded-xl bg-navy-950 text-emerald-300 font-mono text-xs border border-slate-800 focus:outline-none focus:border-accent-purple">${escapeHtml(file.content)}</textarea>
+              <div id="py-output" class="p-4 rounded-xl bg-slate-900 text-slate-300 font-mono text-xs border border-slate-800">
+                ${file.last_output ? escapeHtml(file.last_output) : 'Click Run to check execution environment status.'}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-py-id]').forEach(b => b.addEventListener('click', () => { activePyId = b.getAttribute('data-py-id'); renderPythonLab(el); }));
+      document.getElementById('btn-new-py')?.addEventListener('click', () => {
+        const nf = { id: uid('cf'), coding_project_id: 'cp_1', filename: `analysis_${STATE.coding_files.length + 1}.py`, language: 'python', content: '# New Python script\n', last_output: '' };
+        STATE.coding_files.push(nf); activePyId = nf.id; saveState(); renderPythonLab(el);
+      });
+      document.getElementById('btn-save-py')?.addEventListener('click', () => {
+        file.content = document.getElementById('py-editor').value;
+        saveState(); showToast('Python file saved', 'success');
+      });
+      document.getElementById('btn-run-py')?.addEventListener('click', () => {
+        const msg = 'Execution Unavailable: No isolated Python sandbox runtime is connected to this browser session. Save your script here or run it inside an isolated container/Edge worker (never on the production app server).';
+        file.last_output = msg;
+        saveState();
+        document.getElementById('py-output').innerHTML = `<span class="text-amber-400">${escapeHtml(msg)}</span>`;
+      });
+    }
+
+    // =========================================================================
+    // 13. MODULE 8: SQL LAB (LIVE IN-MEMORY POSTGRESQL-STYLE QUERY RUNNER)
+    // =========================================================================
+    let sqlHistory = [];
+    let lastSqlRows = [];
+
+    function runInMemorySql(sqlText) {
+      const cleaned = sqlText.trim().replace(/;+$/, '');
+      const m = cleaned.match(/^SELECT\s+(.+?)\s+FROM\s+([a-zA-Z0-9_]+)(?:\s+WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+([a-zA-Z0-9_]+)(?:\s+(ASC|DESC))?)?(?:\s+LIMIT\s+(\d+))?$/i);
+      if (!m) {
+        throw new Error('Supported syntax: SELECT cols FROM table [WHERE col op val] [ORDER BY col ASC|DESC] [LIMIT n]');
+      }
+      const [, colsRaw, tableName, whereRaw, orderCol, orderDir, limitRaw] = m;
+      const rows = STATE[tableName];
+      if (!Array.isArray(rows)) throw new Error(`Table "${tableName}" not found in MBA OS schema.`);
+      let res = [...rows];
+      if (whereRaw) {
+        const wm = whereRaw.match(/^([a-zA-Z0-9_]+)\s*(=|!=)\s*'([^']*)'$/);
+        if (wm) {
+          const [, wCol, op, wVal] = wm;
+          res = res.filter(r => op === '=' ? String(r[wCol]) === wVal : String(r[wCol]) !== wVal);
+        }
+      }
+      if (orderCol) {
+        res.sort((a, b) => {
+          const av = a[orderCol] ?? ''; const bv = b[orderCol] ?? '';
+          const cmp = typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv));
+          return (orderDir || 'ASC').toUpperCase() === 'DESC' ? -cmp : cmp;
+        });
+      }
+      if (limitRaw) res = res.slice(0, Number(limitRaw));
+      if (colsRaw.trim() !== '*') {
+        const cols = colsRaw.split(',').map(c => c.trim());
+        res = res.map(r => {
+          const o = {};
+          cols.forEach(c => { o[c] = r[c]; });
+          return o;
+        });
+      }
+      return res;
+    }
+
+    function renderSqlLab(el) {
+      const tableNames = Object.keys(STATE).filter(k => Array.isArray(STATE[k]));
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-3 glass-panel rounded-2xl p-4 space-y-4">
+            <div>
+              <h3 class="font-semibold text-sm mb-2">Database Explorer (${tableNames.length} Tables)</h3>
+              <div class="max-h-56 overflow-y-auto space-y-1 text-xs font-mono">
+                ${tableNames.map(t => `
+                  <button type="button" data-sql-tbl="${t}" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-900 hover:border-accent-purple border border-transparent flex justify-between">
+                    <span>${t}</span><span class="text-slate-500">${STATE[t].length}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <h3 class="font-semibold text-sm mb-2">Saved Queries</h3>
+              <div class="space-y-1.5 text-xs">
+                ${STATE.saved_sql_queries.map(q => `
+                  <button type="button" data-load-sql="${q.id}" class="w-full text-left p-2 rounded-lg bg-slate-100 dark:bg-navy-900 hover:bg-purple-500/15">${escapeHtml(q.title)}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-9 space-y-4">
+            <div class="glass-panel rounded-2xl p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-semibold">PostgreSQL Query Editor</span>
+                <div class="flex gap-2 text-xs">
+                  <button id="btn-save-sql" type="button" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-semibold">Save Query</button>
+                  <button id="btn-export-sql-csv" type="button" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-semibold">Export CSV</button>
+                  <button id="btn-run-sql" type="button" class="px-3.5 py-1.5 rounded-xl bg-accent-violet text-white font-semibold">Execute SQL</button>
+                </div>
+              </div>
+              <textarea id="sql-editor" rows="5" spellcheck="false" class="w-full p-3.5 rounded-xl bg-navy-950 text-sky-300 font-mono text-xs border border-slate-800 focus:outline-none">${escapeHtml(STATE.saved_sql_queries[0]?.query_sql || 'SELECT * FROM assignments;')}</textarea>
+            </div>
+            <div id="sql-results-box" class="glass-panel rounded-2xl p-4 overflow-x-auto text-xs">
+              <p class="text-slate-500">Click Execute SQL to query your live MBA OS tables.</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-sql-tbl]').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('sql-editor').value = `SELECT * FROM ${b.getAttribute('data-sql-tbl')} LIMIT 20;`;
+      }));
+      el.querySelectorAll('[data-load-sql]').forEach(b => b.addEventListener('click', () => {
+        const q = STATE.saved_sql_queries.find(x => x.id === b.getAttribute('data-load-sql'));
+        if (q) document.getElementById('sql-editor').value = q.query_sql;
+      }));
+      document.getElementById('btn-run-sql').addEventListener('click', () => {
+        const sql = document.getElementById('sql-editor').value;
+        const box = document.getElementById('sql-results-box');
+        try {
+          lastSqlRows = runInMemorySql(sql);
+          sqlHistory.unshift({ sql, count: lastSqlRows.length, at: new Date().toLocaleTimeString() });
+          if (!lastSqlRows.length) { box.innerHTML = '<p class="text-slate-400">Query returned 0 rows.</p>'; return; }
+          const cols = Object.keys(lastSqlRows[0]);
+          box.innerHTML = `
+            <div class="mb-2 text-emerald-400 font-medium">${lastSqlRows.length} row(s) returned</div>
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b border-slate-700">${cols.map(c => `<th class="p-2 font-mono text-[11px]">${escapeHtml(c)}</th>`).join('')}</tr></thead>
+              <tbody class="divide-y divide-slate-800">${lastSqlRows.map(r => `<tr>${cols.map(c => `<td class="p-2 font-mono text-[11px] max-w-[220px] truncate">${escapeHtml(typeof r[c] === 'object' ? JSON.stringify(r[c]) : r[c])}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          `;
+        } catch (err) {
+          box.innerHTML = `<div class="text-rose-400 font-mono">${escapeHtml(err.message)}</div>`;
+        }
+      });
+      document.getElementById('btn-save-sql').addEventListener('click', () => {
+        const sql = document.getElementById('sql-editor').value.trim();
+        STATE.saved_sql_queries.unshift({ id: uid('sql'), title: `Query ${STATE.saved_sql_queries.length + 1}`, query_sql: sql, description: '' });
+        saveState(); renderSqlLab(el); showToast('SQL query saved', 'success');
+      });
+      document.getElementById('btn-export-sql-csv').addEventListener('click', () => {
+        if (!lastSqlRows.length) { showToast('Run a query with results first', 'warning'); return; }
+        const cols = Object.keys(lastSqlRows[0]);
+        const csv = [cols.join(','), ...lastSqlRows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+        downloadBlob(new Blob([csv], { type: 'text/csv' }), 'sql_export.csv');
+      });
+    }
+
+    // =========================================================================
+    // 14. MODULE 9: ANALYTICS STUDIO (CSV PARSER, STATS, CHARTS, MISSING VALUES)
+    // =========================================================================
+    let activeDatasetId = STATE.datasets[0]?.id || null;
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return { headers: [], rows: [] };
+      const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+      const rows = lines.slice(1).map(line => {
+        const vals = line.split(',').map(v => v.trim().replace(/^"|"$/g, ''));
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] ?? ''; });
+        return obj;
+      });
+      return { headers, rows };
+    }
+
+    function renderAnalyticsStudio(el) {
+      const ds = STATE.datasets.find(d => d.id === activeDatasetId) || STATE.datasets[0];
+      const parsed = ds ? parseCsv(ds.csv_text) : { headers: [], rows: [] };
+      const numericCols = parsed.headers.filter(h => parsed.rows.some(r => r[h] !== '' && !Number.isNaN(Number(r[h]))));
+
+      const stats = numericCols.map(col => {
+        const nums = parsed.rows.map(r => Number(r[col])).filter(n => !Number.isNaN(n)).sort((a, b) => a - b);
+        const missing = parsed.rows.filter(r => r[col] === '' || r[col] == null).length;
+        const mean = nums.reduce((s, x) => s + x, 0) / (nums.length || 1);
+        const variance = nums.reduce((s, x) => s + Math.pow(x - mean, 2), 0) / (nums.length || 1);
+        const median = nums.length ? nums[Math.floor(nums.length / 2)] : 0;
+        return { col, count: nums.length, missing, mean: mean.toFixed(2), median: median.toFixed(2), std: Math.sqrt(variance).toFixed(2), min: nums[0] ?? 0, max: nums[nums.length - 1] ?? 0 };
+      });
+
+      el.innerHTML = `
+        <div class="space-y-5">
+          <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2">
+              <select id="ds-select" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 font-semibold">
+                ${STATE.datasets.map(d => `<option value="${d.id}" ${ds && d.id === ds.id ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('')}
+              </select>
+              <span class="text-slate-500">${parsed.rows.length} rows · ${parsed.headers.length} columns</span>
+            </div>
+            <div class="flex gap-2">
+              <label class="px-3 py-2 rounded-xl bg-accent-violet text-white font-semibold cursor-pointer">
+                Upload CSV <input id="ds-upload-csv" type="file" accept=".csv" class="hidden" />
+              </label>
+              <button id="btn-export-stats" type="button" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 font-semibold">Export Stats CSV</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass-panel rounded-2xl p-5 space-y-3">
+              <h3 class="font-semibold text-sm">Descriptive Statistics &amp; Missing Values</h3>
+              <div class="overflow-x-auto text-xs">
+                <table class="w-full text-left">
+                  <thead class="text-[10px] uppercase text-slate-500 border-b border-slate-700">
+                    <tr><th class="p-2">Column</th><th class="p-2">Count</th><th class="p-2">Missing</th><th class="p-2">Mean</th><th class="p-2">Median</th><th class="p-2">Std</th><th class="p-2">Min/Max</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800">
+                    ${stats.map(s => `<tr><td class="p-2 font-semibold">${escapeHtml(s.col)}</td><td class="p-2">${s.count}</td><td class="p-2">${s.missing}</td><td class="p-2">${s.mean}</td><td class="p-2">${s.median}</td><td class="p-2">${s.std}</td><td class="p-2">${s.min} / ${s.max}</td></tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <h3 class="font-semibold text-sm">Chart Builder</h3>
+                <select id="ds-y-col" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-navy-900 border border-slate-700">
+                  ${numericCols.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="relative h-64"><canvas id="analytics-chart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 space-y-2">
+            <h3 class="font-semibold text-sm">Dataset Preview (Top 10 Rows)</h3>
+            <div class="overflow-x-auto text-xs">
+              <table class="w-full text-left">
+                <thead><tr class="border-b border-slate-700">${parsed.headers.map(h => `<th class="p-2">${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                <tbody class="divide-y divide-slate-800">${parsed.rows.slice(0, 10).map(r => `<tr>${parsed.headers.map(h => `<td class="p-2">${escapeHtml(r[h])}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      function drawAnalyticsChart(yCol) {
+        destroyCharts();
+        const ctx = document.getElementById('analytics-chart');
+        if (!ctx || !window.Chart || !yCol) return;
+        const xCol = parsed.headers[0];
+        activeCharts.push(new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: parsed.rows.map(r => `${r[xCol] || ''} ${r[parsed.headers[1]] || ''}`.trim()),
+            datasets: [{ label: yCol, data: parsed.rows.map(r => Number(r[yCol]) || 0), backgroundColor: 'rgba(59, 130, 246, 0.75)', borderRadius: 6 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        }));
+      }
+      drawAnalyticsChart(numericCols[0]);
+      document.getElementById('ds-y-col')?.addEventListener('change', e => drawAnalyticsChart(e.target.value));
+      document.getElementById('ds-select')?.addEventListener('change', e => { activeDatasetId = e.target.value; renderAnalyticsStudio(el); });
+      document.getElementById('ds-upload-csv')?.addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        f.text().then(txt => {
+          const nd = { id: uid('ds'), name: f.name, csv_text: txt, insights_notes: '', created_at: new Date().toISOString() };
+          STATE.datasets.unshift(nd); activeDatasetId = nd.id; saveState(); renderAnalyticsStudio(el); showToast('CSV dataset loaded', 'success');
+        });
+      });
+      document.getElementById('btn-export-stats')?.addEventListener('click', () => {
+        const csv = ['Column,Count,Missing,Mean,Median,Std,Min,Max', ...stats.map(s => `${s.col},${s.count},${s.missing},${s.mean},${s.median},${s.std},${s.min},${s.max}`)].join('\n');
+        downloadBlob(new Blob([csv], { type: 'text/csv' }), 'descriptive_stats.csv');
+      });
+    }
+
+    // =========================================================================
+    // 15. MODULE 10: CAREER & GROWTH
+    // =========================================================================
+    function renderCareerGrowth(el) {
+      el.innerHTML = `
+        <div class="space-y-5">
+          <div class="glass-panel rounded-2xl p-4 flex items-center justify-between">
+            <div><h3 class="font-semibold text-sm">Career Portfolio, Skills &amp; Applications</h3><p class="text-xs text-slate-500">Track resumes, certificates, internships, interviews &amp; job pipeline</p></div>
+            <button id="btn-add-career" type="button" class="px-3 py-2 rounded-xl bg-accent-violet text-white text-xs font-semibold">+ Add Record</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${STATE.career_records.map(c => `
+              <div class="glass-panel rounded-2xl p-4 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 text-[10px] font-semibold">${escapeHtml(c.record_type)}</span>
+                  <span class="text-slate-500">${escapeHtml(c.status)}</span>
+                </div>
+                <div class="font-bold text-sm">${escapeHtml(c.title)}</div>
+                <div class="text-slate-500">${escapeHtml(c.organization)} · Target: ${formatDate(c.target_date)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('btn-add-career').addEventListener('click', () => {
+        openModal('Add Career Record', `
+          <form id="form-career" class="space-y-3 text-xs">
+            <div><label class="block font-medium mb-1">Type</label><select name="type" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700"><option>Resume</option><option>Skill</option><option>Certificate</option><option>Internship</option><option>Job Application</option><option>Interview Prep</option><option>Roadmap</option><option>Portfolio</option></select></div>
+            <div><label class="block font-medium mb-1">Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-medium mb-1">Organization / Area</label><input name="org" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+              <div><label class="block font-medium mb-1">Status / Proficiency</label><input name="status" value="Active" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Save Record</button>
+          </form>
+        `);
+        document.getElementById('form-career').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          STATE.career_records.unshift({ id: uid('car'), record_type: fd.get('type'), title: fd.get('title').trim(), organization: fd.get('org').trim(), status: fd.get('status').trim(), target_date: new Date().toISOString().slice(0, 10), details: {} });
+          saveState(); closeModal(); renderCareerGrowth(el); showToast('Career record added', 'success');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 16. MODULE 11: BUSINESS & FINANCE
+    // =========================================================================
+    function renderBusinessFinance(el) {
+      const rev = STATE.financial_records.filter(f => f.entry_type === 'Revenue' || f.entry_type === 'Projection').reduce((s, x) => s + Number(x.amount), 0);
+      const exp = STATE.financial_records.filter(f => f.entry_type === 'Expense' || f.entry_type === 'Budget').reduce((s, x) => s + Number(x.amount), 0);
+
+      el.innerHTML = `
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="glass-panel rounded-2xl p-4"><div class="text-xs text-slate-500">Revenue &amp; Projections</div><div class="text-2xl font-bold text-emerald-400 mt-1">₹${rev.toLocaleString('en-IN')}</div></div>
+            <div class="glass-panel rounded-2xl p-4"><div class="text-xs text-slate-500">Expenses &amp; Budgets</div><div class="text-2xl font-bold text-rose-400 mt-1">₹${exp.toLocaleString('en-IN')}</div></div>
+            <div class="glass-panel rounded-2xl p-4"><div class="text-xs text-slate-500">Net Position</div><div class="text-2xl font-bold text-accent-blue mt-1">₹${(rev - exp).toLocaleString('en-IN')}</div></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass-panel rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-sm">Business Ideas, Plans &amp; Feasibility</h3>
+                <button id="btn-add-biz" type="button" class="px-2.5 py-1.5 rounded-lg bg-accent-violet text-white text-xs font-semibold">+ Add Idea</button>
+              </div>
+              <div class="space-y-2.5 text-xs">
+                ${STATE.business_records.map(b => `
+                  <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-800">
+                    <div class="flex justify-between font-semibold"><span>${escapeHtml(b.title)}</span><span class="text-accent-purple">${escapeHtml(b.record_type)}</span></div>
+                    <p class="text-slate-500 mt-1">${escapeHtml(b.summary)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-sm">Financial Ledger</h3>
+                <button id="btn-add-fin" type="button" class="px-2.5 py-1.5 rounded-lg bg-accent-blue text-white text-xs font-semibold">+ Add Entry</button>
+              </div>
+              <div class="space-y-2 text-xs">
+                ${STATE.financial_records.map(f => `
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-100/80 dark:bg-navy-900/70">
+                    <div><div class="font-semibold">${escapeHtml(f.title)}</div><div class="text-[11px] text-slate-500">${escapeHtml(f.entry_type)} · ${escapeHtml(f.category)} · ${formatDate(f.entry_date)}</div></div>
+                    <div class="font-mono font-bold">₹${Number(f.amount).toLocaleString('en-IN')}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-add-biz').addEventListener('click', () => {
+        openModal('New Business Record', `
+          <form id="form-biz" class="space-y-3 text-xs">
+            <div><label class="block font-medium mb-1">Type</label><select name="type" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700"><option>Idea</option><option>Market Research</option><option>Business Plan</option><option>Feasibility</option><option>Analysis</option></select></div>
+            <div><label class="block font-medium mb-1">Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+            <div><label class="block font-medium mb-1">Summary</label><textarea name="summary" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700"></textarea></div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Save</button>
+          </form>
+        `);
+        document.getElementById('form-biz').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          STATE.business_records.unshift({ id: uid('biz'), record_type: fd.get('type'), title: fd.get('title').trim(), summary: fd.get('summary').trim(), content: '' });
+          saveState(); closeModal(); renderBusinessFinance(el); showToast('Business record saved', 'success');
+        });
+      });
+      document.getElementById('btn-add-fin').addEventListener('click', () => {
+        openModal('New Financial Entry', `
+          <form id="form-fin" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-medium mb-1">Type</label><select name="type" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700"><option>Revenue</option><option>Expense</option><option>Budget</option><option>Projection</option></select></div>
+              <div><label class="block font-medium mb-1">Amount (INR)</label><input name="amount" type="number" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+            </div>
+            <div><label class="block font-medium mb-1">Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+            <div><label class="block font-medium mb-1">Category</label><input name="category" value="Operations" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-blue text-white font-semibold">Save Entry</button>
+          </form>
+        `);
+        document.getElementById('form-fin').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          STATE.financial_records.unshift({ id: uid('fin'), entry_type: fd.get('type'), category: fd.get('category').trim(), title: fd.get('title').trim(), amount: Number(fd.get('amount')), currency: 'INR', entry_date: new Date().toISOString().slice(0, 10), notes: '' });
+          saveState(); closeModal(); renderBusinessFinance(el); showToast('Financial entry saved', 'success');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 17. MODULE 12: CALENDAR & PRODUCTIVITY (POMODORO + EVENTS + TASKS)
+    // =========================================================================
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderCalendarProductivity(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Pomodoro Timer -->
+          <div class="lg:col-span-4 glass-panel rounded-2xl p-5 space-y-4 text-center">
+            <h3 class="font-semibold text-sm">Pomodoro Focus Timer</h3>
+            <div class="flex justify-center gap-2 text-xs">
+              <button type="button" data-pomo-mode="Focus" class="px-2.5 py-1 rounded-lg ${pomodoroMode === 'Focus' ? 'bg-accent-purple text-white' : 'bg-slate-200 dark:bg-slate-800'}">25m Focus</button>
+              <button type="button" data-pomo-mode="Break" class="px-2.5 py-1 rounded-lg ${pomodoroMode === 'Break' ? 'bg-accent-blue text-white' : 'bg-slate-200 dark:bg-slate-800'}">5m Break</button>
+            </div>
+            <div id="pomo-display" class="text-5xl font-bold font-mono tracking-tight text-accent-purple">${formatTimer(pomodoroSeconds)}</div>
+            <div class="flex justify-center gap-2 text-xs">
+              <button id="pomo-toggle" type="button" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">${pomodoroRunning ? 'Pause' : 'Start'}</button>
+              <button id="pomo-reset" type="button" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 font-semibold">Reset</button>
+              <button id="pomo-log" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 text-white font-semibold">Log Session</button>
+            </div>
+          </div>
+
+          <!-- Calendar Events & Tasks -->
+          <div class="lg:col-span-8 glass-panel rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-sm">Schedule, Exam Dates &amp; Reminders</h3>
+              <button id="btn-add-event" type="button" class="px-3 py-1.5 rounded-xl bg-accent-blue text-white text-xs font-semibold">+ Add Event</button>
+            </div>
+            <div class="space-y-2 text-xs">
+              ${STATE.calendar_events.map(ev => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-100/80 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-800">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input type="checkbox" data-toggle-ev="${ev.id}" ${ev.is_completed ? 'checked' : ''} />
+                    <div>
+                      <div class="font-semibold ${ev.is_completed ? 'line-through opacity-50' : ''}">${escapeHtml(ev.title)}</div>
+                      <div class="text-[11px] text-slate-500">${escapeHtml(ev.event_type)} · ${formatDate(ev.start_at)}</div>
+                    </div>
+                  </label>
+                  <button type="button" data-del-ev="${ev.id}" class="text-rose-400 hover:underline">Remove</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-pomo-mode]').forEach(b => b.addEventListener('click', () => {
+        clearInterval(pomodoroInterval); pomodoroRunning = false;
+        pomodoroMode = b.getAttribute('data-pomo-mode');
+        pomodoroSeconds = pomodoroMode === 'Focus' ? 25 * 60 : 5 * 60;
+        renderCalendarProductivity(el);
+      }));
+      document.getElementById('pomo-toggle').addEventListener('click', () => {
+        if (pomodoroRunning) {
+          clearInterval(pomodoroInterval); pomodoroRunning = false;
+        } else {
+          pomodoroRunning = true;
+          pomodoroInterval = setInterval(() => {
+            if (pomodoroSeconds > 0) {
+              pomodoroSeconds -= 1;
+              const d = document.getElementById('pomo-display');
+              if (d) d.textContent = formatTimer(pomodoroSeconds);
+            } else {
+              clearInterval(pomodoroInterval); pomodoroRunning = false;
+              showToast('Pomodoro timer completed!', 'success');
+            }
+          }, 1000);
+        }
+        document.getElementById('pomo-toggle').textContent = pomodoroRunning ? 'Pause' : 'Start';
+      });
+      document.getElementById('pomo-reset').addEventListener('click', () => {
+        clearInterval(pomodoroInterval); pomodoroRunning = false;
+        pomodoroSeconds = pomodoroMode === 'Focus' ? 25 * 60 : 5 * 60;
+        renderCalendarProductivity(el);
+      });
+      document.getElementById('pomo-log').addEventListener('click', () => {
+        STATE.study_sessions.push({ id: uid('ss'), subject_id: STATE.subjects[0]?.id || null, duration_minutes: 25, session_type: 'Pomodoro', notes: 'Completed focus block', completed_at: new Date().toISOString() });
+        saveState(); showToast('Logged 25-min study session', 'success');
+      });
+      el.querySelectorAll('[data-toggle-ev]').forEach(c => c.addEventListener('change', () => {
+        const ev = STATE.calendar_events.find(x => x.id === c.getAttribute('data-toggle-ev'));
+        if (ev) { ev.is_completed = c.checked; saveState(); renderCalendarProductivity(el); }
+      }));
+      el.querySelectorAll('[data-del-ev]').forEach(b => b.addEventListener('click', () => {
+        STATE.calendar_events = STATE.calendar_events.filter(x => x.id !== b.getAttribute('data-del-ev'));
+        saveState(); renderCalendarProductivity(el);
+      }));
+      document.getElementById('btn-add-event').addEventListener('click', () => {
+        openModal('New Calendar Event', `
+          <form id="form-ev" class="space-y-3 text-xs">
+            <div><label class="block font-medium mb-1">Title</label><input name="title" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block font-medium mb-1">Type</label><select name="type" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700"><option>Assignment Deadline</option><option>Exam</option><option>Milestone</option><option>Study Session</option><option>Reminder</option></select></div>
+              <div><label class="block font-medium mb-1">Date</label><input name="date" type="date" required value="2026-11-29" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-accent-blue text-white font-semibold">Add Event</button>
+          </form>
+        `);
+        document.getElementById('form-ev').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          STATE.calendar_events.push({ id: uid('ev'), title: fd.get('title').trim(), event_type: fd.get('type'), start_at: fd.get('date'), description: '', is_completed: false });
+          saveState(); closeModal(); renderCalendarProductivity(el); showToast('Event scheduled', 'success');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 18. MODULE 13: BACKUP & RESTORE (JSON, CSV, MARKDOWN, REAL ZIP + RESTORE)
+    // =========================================================================
+    function buildSimpleZip(filesMap) {
+      // Pure JS uncompressed ZIP (STORE method) with CRC32
+      const crcTable = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[n] = c >>> 0;
+      }
+      function crc32(bytes) {
+        let c = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+        return (c ^ 0xffffffff) >>> 0;
+      }
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+      Object.entries(filesMap).forEach(([name, content]) => {
+        const nameBytes = enc.encode(name);
+        const dataBytes = enc.encode(content);
+        const crc = crc32(dataBytes);
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true); lv.setUint32(22, dataBytes.length, true); lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+        localParts.push(lh, dataBytes);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+        cv.setUint32(16, crc, true); cv.setUint32(20, dataBytes.length, true); cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralParts.push(ch);
+        offset += lh.length + dataBytes.length;
+      });
+      const centralSize = centralParts.reduce((s, a) => s + a.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, Object.keys(filesMap).length, true);
+      ev.setUint16(10, Object.keys(filesMap).length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+    }
+
+    function renderBackupRestore(el) {
+      el.innerHTML = `
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass-panel rounded-2xl p-5 space-y-4">
+              <h3 class="font-semibold text-sm">Export Personal Backup</h3>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <label class="block font-medium mb-1">Backup Scope</label>
+                  <select id="bk-scope" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700">
+                    <option value="full">Full Workspace (All 26 Tables)</option>
+                    <option value="assignments">Assignments &amp; Documents</option>
+                    <option value="notes">Knowledge Hub (Notebooks &amp; Notes)</option>
+                    <option value="research">Research Hub &amp; Sources</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" data-bk-fmt="JSON" class="py-2 rounded-xl bg-accent-violet text-white font-semibold">JSON</button>
+                  <button type="button" data-bk-fmt="CSV" class="py-2 rounded-xl bg-accent-blue text-white font-semibold">CSV</button>
+                  <button type="button" data-bk-fmt="Markdown" class="py-2 rounded-xl bg-slate-200 dark:bg-slate-800 font-semibold">Markdown</button>
+                  <button type="button" data-bk-fmt="ZIP" class="py-2 rounded-xl bg-emerald-600 text-white font-semibold">ZIP Archive</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-5 space-y-4">
+              <h3 class="font-semibold text-sm">Restore from JSON Backup (with Duplicate Detection)</h3>
+              <label class="block p-4 rounded-xl border-2 border-dashed border-slate-600 text-center text-xs cursor-pointer hover:border-accent-purple">
+                Select MBA OS JSON Backup File <input id="bk-restore-input" type="file" accept=".json" class="hidden" />
+              </label>
+              <div id="bk-restore-preview" class="text-xs text-slate-500">Upload a JSON backup to preview records and detect duplicates before restoring.</div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 space-y-3">
+            <h3 class="font-semibold text-sm">Backup History</h3>
+            <div class="space-y-2 text-xs">
+              ${STATE.backup_records.map(b => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-100/80 dark:bg-navy-900/70">
+                  <span><strong>${escapeHtml(b.backup_format)}</strong> · ${escapeHtml(b.scope)} (${b.record_count} records)</span>
+                  <span class="text-slate-500">${formatBytes(b.file_size_bytes)} · ${formatDate(b.created_at)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      el.querySelectorAll('[data-bk-fmt]').forEach(btn => btn.addEventListener('click', () => {
+        const fmt = btn.getAttribute('data-bk-fmt');
+        const scope = document.getElementById('bk-scope').value;
+        const payload = scope === 'full' ? STATE : scope === 'assignments' ? { assignments: STATE.assignments, uploaded_files: STATE.uploaded_files, document_versions: STATE.document_versions } : scope === 'notes' ? { notebooks: STATE.notebooks, notes: STATE.notes } : { research_projects: STATE.research_projects, research_sources: STATE.research_sources };
+        let blob;
+        const jsonStr = JSON.stringify(payload, null, 2);
+        if (fmt === 'JSON') blob = new Blob([jsonStr], { type: 'application/json' });
+        else if (fmt === 'CSV') {
+          const rows = STATE.assignments.map(a => `"${a.id}","${a.title.replace(/"/g, '""')}","${a.status}","${a.submission_deadline}"`);
+          blob = new Blob([['id,title,status,deadline', ...rows].join('\n')], { type: 'text/csv' });
+        } else if (fmt === 'Markdown') {
+          const md = `# MBA OS Backup (${scope})\n\n## Assignments (${STATE.assignments.length})\n` + STATE.assignments.map(a => `- **${a.title}** (${a.status})`).join('\n');
+          blob = new Blob([md], { type: 'text/markdown' });
+        } else {
+          blob = buildSimpleZip({ 'mba_os_backup.json': jsonStr, 'README.txt': 'MBA OS Complete Backup Archive\n' });
+        }
+        const extMap = { JSON: 'json', CSV: 'csv', Markdown: 'md', ZIP: 'zip' };
+        downloadBlob(blob, `mba_os_${scope}_backup.${extMap[fmt]}`);
+        STATE.backup_records.unshift({ id: uid('bk'), backup_format: fmt, scope, record_count: Object.keys(payload).length, file_size_bytes: blob.size, created_at: new Date().toISOString() });
+        saveState(); renderBackupRestore(el); showToast(`Exported ${fmt} backup`, 'success');
+      }));
+
+      document.getElementById('bk-restore-input').addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        f.text().then(txt => {
+          try {
+            const incoming = JSON.parse(txt);
+            const existingIds = new Set(STATE.assignments.map(a => a.id));
+            const newAsg = (incoming.assignments || []).filter(a => !existingIds.has(a.id));
+            const dupCount = (incoming.assignments || []).length - newAsg.length;
+            const prev = document.getElementById('bk-restore-preview');
+            prev.innerHTML = `
+              <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-900 space-y-2">
+                <div>Found <strong>${(incoming.assignments || []).length}</strong> assignments (${dupCount} duplicates skipped, <strong>${newAsg.length}</strong> new).</div>
+                <button id="btn-confirm-restore" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold">Confirm Merge Restore</button>
+              </div>
+            `;
+            document.getElementById('btn-confirm-restore').addEventListener('click', () => {
+              STATE.assignments.push(...newAsg);
+              saveState(); renderBackupRestore(el); showToast(`Restored ${newAsg.length} new records`, 'success');
+            });
+          } catch (err) {
+            showToast('Invalid JSON backup file', 'error');
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 19. MODULE 14: SETTINGS
+    // =========================================================================
+    function renderSettings(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="glass-panel rounded-2xl p-5 space-y-4 text-xs">
+            <h3 class="font-semibold text-sm">Profile, Semester &amp; Theme</h3>
+            <form id="form-settings" class="space-y-3">
+              <div><label class="block font-medium mb-1">Display Name</label><input name="display_name" value="${escapeHtml(STATE.user_settings.display_name)}" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+              <div><label class="block font-medium mb-1">Current Semester</label>
+                <select name="semester_id" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700">
+                  ${STATE.semesters.map(s => `<option value="${s.id}" ${s.id === STATE.user_settings.current_semester_id ? 'selected' : ''}>${escapeHtml(s.name)} (${escapeHtml(s.academic_year)})</option>`).join('')}
+                </select>
+              </div>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-accent-violet text-white font-semibold">Save Preferences</button>
+            </form>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 space-y-4 text-xs">
+            <h3 class="font-semibold text-sm">Private Password Management</h3>
+            <form id="form-password" class="space-y-3">
+              <div><label class="block font-medium mb-1">Current Password</label><input name="cur" type="password" required class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+              <div><label class="block font-medium mb-1">New Password</label><input name="next" type="password" required minlength="6" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-700" /></div>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-accent-blue text-white font-semibold">Update Password</button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('form-settings').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        STATE.user_settings.display_name = fd.get('display_name').trim();
+        STATE.user_settings.current_semester_id = fd.get('semester_id');
+        saveState(); renderSidebar(); showToast('Settings updated', 'success');
+      });
+      document.getElementById('form-password').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        if (fd.get('cur') !== STATE.user_settings.password_hash) {
+          showToast('Current password is incorrect', 'error'); return;
+        }
+        STATE.user_settings.password_hash = fd.get('next');
+        saveState(); e.target.reset(); showToast('Password updated securely', 'success');
+      });
+    }
+
+    // =========================================================================
+    // 20. GLOBAL EVENT DELEGATION & BOOTSTRAP
+    // =========================================================================
+    document.addEventListener('click', e => {
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) { navigate(navBtn.getAttribute('data-nav')); }
+    });
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    document.getElementById('app-modal').addEventListener('click', e => { if (e.target.id === 'app-modal') closeModal(); });
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      STATE.user_settings.theme = STATE.user_settings.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(); saveState();
+    });
+
+    document.getElementById('lock-session-btn').addEventListener('click', () => setAuthenticated(false));
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    });
+    document.getElementById('sidebar-backdrop').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    });
+    document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+      sidebarCollapsed = !sidebarCollapsed;
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('w-64', !sidebarCollapsed);
+      sb.classList.toggle('w-16', sidebarCollapsed);
+      sb.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden', sidebarCollapsed));
+    });
+
+    document.getElementById('fill-demo-btn').addEventListener('click', () => {
+      document.getElementById('login-email').value = STATE.user_settings.email;
+      document.getElementById('login-password').value = STATE.user_settings.password_hash;
+    });
+
+    document.getElementById('login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error');
+      if (email === STATE.user_settings.email && pass === STATE.user_settings.password_hash) {
+        errBox.classList.add('hidden');
+        setAuthenticated(true);
+      } else {
+        errBox.textContent = 'Unauthorized credentials. Single-user access only.';
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    applyTheme();
+    setAuthenticated(isAuthenticated());
+    if (window.lucide) lucide.createIcons();
+  })();
+  </script>
+</body>
+</html>
